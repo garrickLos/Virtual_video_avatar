@@ -36,6 +36,16 @@
 }
 
 .setting-group-content {
+    display: grid;
+    grid-template-columns: 65% 35%;
+}
+
+.button-header {
     display: flex;
-    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0 25px;
+}
+
+.button-content {    
 }
