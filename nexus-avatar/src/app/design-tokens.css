@@ -24,4 +24,6 @@
     --character_scale: 1;
     --character_picture_scale: auto;
     --window_controls_height: 30px;
+
+    --app-background: var(--bg-light);
 }
