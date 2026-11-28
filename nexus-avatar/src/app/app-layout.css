@@ -23,7 +23,7 @@ body {
     font-family: var(--standard-font-family);
     line-height: 1.6;
 
-    background-color: var(--app-background);
+    background: var(--app-background);
 
     display: flex;
     justify-content: center;

@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FoldButtonComponent } from "./components/foldButton.component";
-import { FbDefaultColors, FbGreenscreenColors } from "./components/foldbuttonItem/_index";
+import { FbCharacterImagePath, FbCharacterScaling, FbDefaultColors, FbGreenscreenColors } from "./components/foldbuttonItems/_index";
 
 const components_path: string = "./components"
 
@@ -10,12 +10,16 @@ const components_path: string = "./components"
     FoldButtonComponent,
     FbDefaultColors,
     FbGreenscreenColors,
+    FbCharacterScaling,
+    FbCharacterImagePath,
   ],
   templateUrl: "./window.settingsscreen.html",
   styleUrls: [
-    "./window.characterscreen.css", 
-    "./window.settingsscreen.css", 
+    "./window.characterscreen.css",
+    "./window.settingsscreen.css",
     `${components_path}/foldButton.component.css`
   ],
 })
-export class SettingsScreenComponent {}
+
+export class SettingsScreenComponent {
+}

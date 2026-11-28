@@ -1,7 +1,6 @@
 import { Component } from "@angular/core";
 import { Talking } from "./setting.talkin-Button.Action";
-import { ButtonComponent } from "../button.component"; 
-
+import { ButtonComponent } from "../button.component";
 import { TalkingButtonState } from "./talking-button.interfaces";
 
 @Component({

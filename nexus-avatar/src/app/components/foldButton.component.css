@@ -9,8 +9,11 @@
 }
 
 .setting-group-header {
+    width: 100%;
+    border: 0;
+    font: inherit;
     font-weight: bold;
-
+    text-align: left;
     cursor: pointer;
     padding: var(--spacing-md);
     background: var(--primary-color);
@@ -31,7 +34,17 @@
     transform: rotate(-90deg);
 }
 
-.setting-group.closed .setting-group-content {
-    display: none;
+.setting-group-content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.25s ease;
 }
 
+.setting-group-content > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.setting-group.closed .setting-group-content {
+    grid-template-rows: 0fr;
+}

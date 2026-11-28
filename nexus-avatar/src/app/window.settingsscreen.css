@@ -13,6 +13,8 @@ body {
     justify-self: center;
     flex-direction: column;
     padding: 10px;
+
+    background: transparent;
 }
 
 #settings_screen .setting-group {

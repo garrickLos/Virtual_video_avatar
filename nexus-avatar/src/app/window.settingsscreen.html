@@ -1,10 +1,14 @@
 <main class="container">
-
     <body id="settings_screen">
-        <foldButtonComponent>
-            <span slot="button-header">setting button folded</span>
+        <foldButtonComponent buttonId="greenScreenButton">
+            <span slot="button-header">Green screen settings</span>
             <app-fold-button-item-greenscreen-color slot="button-content"></app-fold-button-item-greenscreen-color>
             <app-fold-button-item-default-colors slot="button-content"></app-fold-button-item-default-colors>
+        </foldButtonComponent>
+        <foldButtonComponent buttonId="characterSettingsButton">
+            <span slot="button-header">Character settings</span>
+            <app-fold-button-item-character-scaling slot="button-content"></app-fold-button-item-character-scaling>
+            <app-fold-button-item-character-image-path slot="button-content"></app-fold-button-item-character-image-path>
         </foldButtonComponent>
     </body>
 </main>

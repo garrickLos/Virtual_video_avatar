@@ -4,6 +4,6 @@ import { Component } from "@angular/core";
   selector: "app-fold-button-item-greenscreen-color",
   standalone: true,
   templateUrl: "./foldButtonItem.greenscreen.component.greenscreenColor.html",
-  styleUrl: "./foldButtonItem.greenscreen.component.greenscreenColor.css",
+  styleUrls: ["./foldbutton.component.sharedStyling.css", "./foldButtonItem.greenscreen.component.greenscreenColor.css"],
 })
 export class FoldButtonItemGreenscreenColorComponent {}

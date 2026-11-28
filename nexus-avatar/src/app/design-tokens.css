@@ -26,5 +26,8 @@
     --character_picture_scale: auto;
     --window_controls_height: 30px;
 
-    --app-background: var(--bg-light);
+    --app-background: linear-gradient(
+      to bottom right,
+      color-mix(var(--secondary-color) 65%, rgb(255, 255, 255) 70%),
+      color-mix(var(--primary-color) 80%, rgb(255, 255, 255) 80%));
 }
