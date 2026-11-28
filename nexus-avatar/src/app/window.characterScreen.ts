@@ -11,6 +11,10 @@ import { openSpecificWindow } from "./window.characterScreen.components";
 })
 export class CharacterScreenComponent {
 
+  constructor(){
+    document.documentElement.style.setProperty("--app-background", "#00ff00");
+  }
+
   greetingMessage = signal("");
   settingsHidden = false;
 
