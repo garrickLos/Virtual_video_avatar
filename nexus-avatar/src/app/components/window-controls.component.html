@@ -1,7 +1,9 @@
 <header class="custom-titlebar" data-tauri-drag-region (mousedown)="startDragging($event)">
     <section class="window-dressup">
         <div class="styling">
-            <img src="assets/nexusAvatar_logo_v1.svg" alt="Logo" class="logo" />
+            <button class="logo-button">
+                <img src="assets/nexusAvatar_logo_v1.svg" alt="Logo" class="logo" />
+            </button>
             <!-- <span class="title-text">Mijn App</span> -->
         </div>
     </section>
@@ -13,7 +15,7 @@
             </app-button>
             <app-button buttonId="maximize-button" ariaLabel="Maximaliseren"
                 [classes]="['window-control-button', 'maximize']" (click)="maximize()" onkeypress="">
-                <img src="../../assets/app_buttons/maximize-logo-v1.svg" alt="maximize button for the app">
+                <img src="../../assets/app_buttons/maximize-logo-v2.svg" alt="maximize button for the app">
             </app-button>
             <app-button buttonId="close-button" ariaLabel="Sluiten" [classes]="['window-control-button', 'close']"
                 (click)="close()" onkeypress="">
