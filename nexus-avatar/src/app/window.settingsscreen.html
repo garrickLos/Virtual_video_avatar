@@ -1,12 +1,10 @@
 <main class="container">
+
     <body id="settings_screen">
         <foldButtonComponent>
             <span slot="button-header">setting button folded</span>
-            
-                <label slot="button-content" for="greenscreen-color-input" id="greenscreen-color-titel" class="button-header">
-                    Greenscreen color
-                </label>
-                <input slot="button-content" type="color" id="greenscreen-color-input" class="color-input button-content">
+            <app-fold-button-item-greenscreen-color slot="button-content"></app-fold-button-item-greenscreen-color>
+            <app-fold-button-item-default-colors slot="button-content"></app-fold-button-item-default-colors>
         </foldButtonComponent>
     </body>
 </main>

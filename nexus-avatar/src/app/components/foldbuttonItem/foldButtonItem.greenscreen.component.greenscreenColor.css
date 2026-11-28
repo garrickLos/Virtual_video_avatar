@@ -1,0 +1,41 @@
+.foldbutton-item {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  padding: 1% 0;
+}
+
+.button-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 0 25px;
+}
+
+.color-input {
+  width: 100%;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  background: #ffffff;
+  border: 0 solid rgba(255, 255, 255, 0);
+  cursor: pointer;
+  outline: unset;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch,
+.color-input::-moz-color-swatch {
+  border: none;
+  border-radius: 0.4rem;
+}
+
+.color-input:focus {
+  border-color: var(--primary-hover);
+  background: #ffffff;
+}
+
+
