@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 270 270">
+  <defs>
+    <style>
+      .cls-1{fill:none;stroke:#000000;stroke-width:10;stroke-miterlimit:10}
+      .cls-2{fill:#ffffff;stroke:#000000;stroke-width:5;stroke-miterlimit:10}
+      .cls-3{fill:#ffffff;stroke:#000000;stroke-miterlimit:10}
+      .cls-4{fill:none;stroke:#000000;stroke-miterlimit:10}
+    </style>
+  </defs>
+  <title>maximize-logo-v1.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M53.707 68.682 L216.293 68.682 C220.396 68.682 223.724 72.009 223.724 76.113 L223.724 193.887 C223.724 197.991 220.396 201.318 216.293 201.318 L53.707 201.318 C49.603 201.318 46.276 197.991 46.276 193.887 L46.276 76.113 C46.276 72.009 49.603 68.682 53.707 68.682 Z" class="cls-1"/>
+    <line x1="46.276" y1="93.675" x2="223.724" y2="93.675" class="cls-2"/>
+    <rect x="179.299" y="78.586" width="10.593" height="8.75" class="cls-3"/>
+    <line x1="159.715" y1="82.961" x2="169.476" y2="82.961" class="cls-4"/>
+    <g>
+      <line x1="200.696" y1="77.062" x2="212.494" y2="88.861" class="cls-4"/>
+      <line x1="200.696" y1="88.861" x2="212.494" y2="77.062" class="cls-4"/>
+    </g>
+  </g>
+</svg>
