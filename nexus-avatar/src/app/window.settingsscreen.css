@@ -10,8 +10,6 @@ body {
 #settings_screen {
     width: 90%;
 
-    background-color: aqua;
-
     justify-self: center;
     flex-direction: column;
     padding: 10px;
@@ -20,8 +18,6 @@ body {
 #settings_screen .setting-group {
     height: 0px;
 }
-
-/* 
 
 /* =========================================
    STANDAARD (FULL SCREEN) - JOUW ORIGINELE CSS
@@ -182,7 +178,6 @@ input {
 
 /* --- Color Input --- */
 .color-input {
-    width: 50%;
     min-height: 50px;
 
     box-sizing: border-box;
@@ -289,4 +284,3 @@ input {
     justify-content: start;
     align-items: center;
 }
-
