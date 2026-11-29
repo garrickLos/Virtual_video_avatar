@@ -1,7 +1,8 @@
-import { Component, signal } from "@angular/core";
+import { AfterViewInit, Component, signal } from "@angular/core";
 import { ButtonComponent } from "./components/button.component";
 import { talkingButtonComponent } from "./components/talking-button/talking-button.component";
 import { openSpecificWindow } from "./window.characterScreen.components";
+import { CircleCropRunner } from "./CircleCropRunner";
 
 @Component({
   selector: "app-character-screen",
@@ -9,10 +10,14 @@ import { openSpecificWindow } from "./window.characterScreen.components";
   templateUrl: "./window.characterscreen.html",
   styleUrl: "./window.characterscreen.css",
 })
-export class CharacterScreenComponent {
+export class CharacterScreenComponent implements AfterViewInit {
 
   constructor(){
     document.documentElement.style.setProperty("--app-background", "#00ff00");
+  }
+
+  ngAfterViewInit(): void {
+    new CircleCropRunner();
   }
 
   greetingMessage = signal("");

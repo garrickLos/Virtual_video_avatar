@@ -18,12 +18,8 @@
     position: relative;
 }
 
-/* #entire_body past zich nu precies om het lichaam heen
-   (shrink-to-fit) i.p.v. de hele stage te vullen. Dat is
-   noodzakelijk: de kop-laag hieronder gebruikt inset:0 om
-   exact dezelfde box te vullen als deze wrapper. Als deze
-   wrapper groter is dan de foto zelf, klopt die overlap niet
-   meer - vandaar de omschakeling naar inline-block. */
+/* De wrapper is het vierkante coordinate frame van de originele afbeeldingen.
+   De cropper houdt die maat aan en plaatst de crops op hun oorspronkelijke offsets. */
 #entire_body {
     position: relative;
     display: inline-block;
@@ -69,34 +65,35 @@
 }
 
 .character-head {
-    /* Vult altijd 100% van #rotating, wat exact overeenkomt
-       met de box van het lichaam - dus hoofd en lichaam blijven
-       altijd uitgelijnd, op elke schermgrootte. */
+    /* De cropper positioneert het hoofd binnen het gedeelde bron-coordinatenvlak. */
     height: var(--character_picture_scale);
-    width: var(--character_picture_scale);
+    width: min(100%, 16rem);
     /* max-height: 100%; */
     max-width: 100%;
-    
+
+    display: block;
+    box-sizing: border-box;
+
     position: absolute;
     top: 0;
     left: 0;
     object-fit: contain;
     z-index: 1;
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 .character-body {
-    /* Dit is de referentie-afbeelding: #entire_body past zich
-       precies om déze foto heen (shrink-to-fit). */
+    /* Initiele maat bepaalt het vierkante coordinatenvlak voor de crops. */
     display: block;
     position: relative;
     height: var(--character_picture_scale);
     width: var(--character_picture_scale);
     /* max-height: 100%; */
     max-width: 100%;
+    box-sizing: border-box;
     object-fit: contain;
     z-index: 0;
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 @media (max-width: 2000px) {
@@ -108,7 +105,7 @@
 }
 
 #debug-stip {
-    --visibility: hidden;
+    --visibility: none;
 
     position: absolute;
     left: var(--origin_x);
