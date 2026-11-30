@@ -3,8 +3,11 @@ import { cropImageToSquare } from "./imageCropper.js";
 export class CircleCropRunner {
   private static readonly processedImages = new WeakSet<HTMLImageElement>();
   private started = false;
+  private imageClasses: string = "";
 
-  constructor() {
+  constructor(imageClasses: string[]) {
+    this.imageClasses = imageClasses.join(", ");
+
     this.runOnce();
   }
 
@@ -14,7 +17,7 @@ export class CircleCropRunner {
     }
 
     this.started = true;
-    const elements = document.querySelectorAll(".character-head, .character-body");
+    const elements = document.querySelectorAll(this.imageClasses);
     const images = Array.from(elements).filter(
       (element): element is HTMLImageElement => element instanceof HTMLImageElement,
     );

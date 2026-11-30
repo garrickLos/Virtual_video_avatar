@@ -17,7 +17,7 @@ export class CharacterScreenComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    new CircleCropRunner();
+    new CircleCropRunner([".character-head", ".character-body"]);
   }
 
   greetingMessage = signal("");
