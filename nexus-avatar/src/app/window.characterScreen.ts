@@ -2,7 +2,7 @@ import { AfterViewInit, Component, signal } from "@angular/core";
 import { ButtonComponent } from "./components/button.component";
 import { talkingButtonComponent } from "./components/talking-button/talking-button.component";
 import { openSpecificWindow } from "./window.characterScreen.components";
-import { CircleCropRunner } from "./CircleCropRunner";
+import { CircleCropRunner } from "./ImageCropper/CircleCropRunner";
 
 @Component({
   selector: "app-character-screen",
