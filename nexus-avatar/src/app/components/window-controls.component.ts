@@ -10,6 +10,10 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
   styleUrl: "./window-controls.component.css",
 })
 export class WindowControlsComponent {
+  appSettings(): void {
+    console.log("Clicked the app settings");
+  }
+
   minimize(): Promise<void> {
     return getCurrentWindow().minimize();
   }
