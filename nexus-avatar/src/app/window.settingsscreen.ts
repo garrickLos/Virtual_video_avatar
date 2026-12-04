@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 import { FoldButtonComponent } from "./components/foldButton.component";
 import { FbCharacterImagePath, FbCharacterScaling, FbDefaultColors, FbGreenscreenColors } from "./components/foldbuttonItems/_index";
+import { tauriStore } from "./tauriStore/tauriStore";
 
 const components_path: string = "./components"
 
@@ -22,4 +23,27 @@ const components_path: string = "./components"
 })
 
 export class SettingsScreenComponent {
+  private store = new tauriStore();
+  private unlistenBackgroundColor?: () => void;
+
+  private GreemScreen_color = async (): Promise<string> => {
+    const item = await this.store.getStoreItem("background_color");
+    return item?.value ?? "";
+  }
+
+  constructor(){}
+
+  ngAfterViewInit(): void {
+    void this.SetElementScreen().catch((error: unknown) => {
+      console.error("Could not initialize character screen:", error);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.GreemScreen_color?.();
+  }
+
+  private async SetElementScreen(): Promise<void> {
+    document.getElementById("greenscreen-color-input")?.setAttribute("value", "#ffff00");
+  }
 }

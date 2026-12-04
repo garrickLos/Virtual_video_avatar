@@ -38,16 +38,11 @@ export class tauriStore {
     async fillStore(): Promise<void> {
         await this.ready;
 
-        const defaults: Record<string, unknown> = {
-            head_picture: "../assets/Default_character/Default-head.png",
-            body_picture: "../assets/Default_character/Default-body.png",
-            background_color: "rgb(0, 255, 0)",
-            background_color_shortcuts: [{ color: "#00ff00" }, { color: "#ff0000" }, { color: "#0000ff" }],
-            character_scale_input: 1,
-            rotation_marker_active: true,
-            rotation_marker_posX: 0.5,
-            rotation_marker_posY: 0.54,
-        };
+        const configInfo = await this.readConfig();
+
+        console.log(configInfo)
+
+        const defaults: Record<string, unknown> = { ...configInfo };
 
         for (const [key, value] of Object.entries(defaults)) {
             if (await this.store.get(key) === undefined) {
@@ -56,5 +51,23 @@ export class tauriStore {
         }
 
         await this.store.save();
+    }
+
+    async readConfig(): Promise<Record<string, any>> {
+        const characterScreenJson: Record<string, any> = {};
+        const response = await fetch("/assets/app_settings/app_settings.json");
+        
+        if (!response.ok) {
+            throw new Error(`Config laden mislukt: ${response.status}`);
+        }
+        
+        const config = await response.json() as Record<string, any>;
+        // const keys = ["head_picture", "body_picture", "background_color"];
+
+        // for (const key of keys) {
+        //     characterScreenJson[key] = config[key];
+        // }
+
+        return config;
     }
 }
