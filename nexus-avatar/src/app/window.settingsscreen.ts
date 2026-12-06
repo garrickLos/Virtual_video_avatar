@@ -26,6 +26,10 @@ export class SettingsScreenComponent {
   private store = new tauriStore();
   private unlistenBackgroundColor?: () => void;
 
+  private get colorPicker_el(): HTMLInputElement | null {
+    return document.getElementById("greenscreen-color-input") as HTMLInputElement | null;
+  }
+
   private GreenScreen_color = async (): Promise<string> => {
     const item = await this.store.getStoreItem("background_color");
     return item?.value ?? "";
@@ -45,6 +49,11 @@ export class SettingsScreenComponent {
 
   public async ChangedBackgroundColor_input(color: string): Promise<void> {
     await this.store.setStoreItem("background_color", color);
+  }
+
+  public async DefaultBackgroundColor(color: string): Promise<void> {
+    this.colorPicker_el?.setAttribute("value", color);
+    this.ChangedBackgroundColor_input(color);
   }
 
   private async SetElementScreen(): Promise<void> {

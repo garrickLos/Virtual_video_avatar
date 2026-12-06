@@ -2,13 +2,16 @@
   <p class="button-header">Default color picker</p>
   <div class="button-content default-colors">
     <div class="default-color-item">
-      <button type="button" id="default_1" aria-label="Select default color 1"></button>
+      <button type="button" id="default_1" aria-label="Select default color 1"
+      (click)="onColorChange($event)" value="#00ff00"></button>
     </div>
     <div class="default-color-item">
-      <button type="button" id="default_2" aria-label="Select default color 2"></button>
+      <button type="button" id="default_2" aria-label="Select default color 2"
+      (click)="onColorChange($event)" value="#ff00ff"></button>
     </div>
     <div class="default-color-item">
-      <button type="button" id="default_3" aria-label="Select default color 3"></button>
+      <button type="button" id="default_3" aria-label="Select default color 3"
+      (click)="onColorChange($event)" value="#0000ff"></button>
     </div>
   </div>
 </div>

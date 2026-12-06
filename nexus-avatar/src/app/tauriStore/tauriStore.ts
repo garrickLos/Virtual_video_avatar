@@ -44,8 +44,6 @@ export class tauriStore {
 
         const configInfo = await this.readConfig();
 
-        console.log(configInfo)
-
         const defaults: Record<string, unknown> = { ...configInfo };
 
         for (const [key, value] of Object.entries(defaults)) {
