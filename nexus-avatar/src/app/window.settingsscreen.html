@@ -3,7 +3,9 @@
     <body id="settings_screen">
         <foldButtonComponent buttonId="greenScreenButton">
             <span slot="button-header">Green screen settings</span>
-            <app-fold-button-item-greenscreen-color slot="button-content"></app-fold-button-item-greenscreen-color>
+            <app-fold-button-item-greenscreen-color 
+            slot="button-content" 
+            (backgroundColorChanged)="ChangedBackgroundColor_input($event)"></app-fold-button-item-greenscreen-color>
             <app-fold-button-item-default-colors slot="button-content"></app-fold-button-item-default-colors>
         </foldButtonComponent>
         <foldButtonComponent buttonId="characterSettingsButton">

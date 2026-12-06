@@ -27,6 +27,10 @@ export class tauriStore {
         return await this.store.get<{ value: any }>(key);
     }
 
+    async saveStoreItem() {
+        await this.store.save();
+    }
+
     async keyStoreChange(
         key: string,
         callback: (value: { value: any } | undefined) => void,
@@ -50,7 +54,7 @@ export class tauriStore {
             }
         }
 
-        await this.store.save();
+        this.saveStoreItem();
     }
 
     async readConfig(): Promise<Record<string, any>> {
@@ -62,11 +66,6 @@ export class tauriStore {
         }
         
         const config = await response.json() as Record<string, any>;
-        // const keys = ["head_picture", "body_picture", "background_color"];
-
-        // for (const key of keys) {
-        //     characterScreenJson[key] = config[key];
-        // }
 
         return config;
     }

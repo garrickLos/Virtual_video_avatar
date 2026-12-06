@@ -26,7 +26,7 @@ export class SettingsScreenComponent {
   private store = new tauriStore();
   private unlistenBackgroundColor?: () => void;
 
-  private GreemScreen_color = async (): Promise<string> => {
+  private GreenScreen_color = async (): Promise<string> => {
     const item = await this.store.getStoreItem("background_color");
     return item?.value ?? "";
   }
@@ -40,10 +40,19 @@ export class SettingsScreenComponent {
   }
 
   ngOnDestroy(): void {
-    this.GreemScreen_color?.();
+    this.GreenScreen_color?.();
+  }
+
+  public async ChangedBackgroundColor_input(color: string): Promise<void> {
+    await this.store.setStoreItem("background_color", color);
   }
 
   private async SetElementScreen(): Promise<void> {
-    document.getElementById("greenscreen-color-input")?.setAttribute("value", "#ffff00");
+
+    const [GreenScreen_color] = await Promise.all([
+      this.GreenScreen_color()
+    ]);
+
+    document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
   }
 }
