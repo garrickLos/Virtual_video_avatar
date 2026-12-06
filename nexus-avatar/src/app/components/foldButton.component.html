@@ -1,0 +1,12 @@
+<div [id]="buttonId" class="setting-group">
+    <button type="button" class="setting-group-header" (click)="foldButton(buttonId)">
+        <ng-content select="[slot='button-header']">
+        </ng-content>
+    </button>
+    <div class="setting-group-content">
+        <div>
+            <ng-content select="[slot='button-content']">
+            </ng-content>
+        </div>
+    </div>
+</div>

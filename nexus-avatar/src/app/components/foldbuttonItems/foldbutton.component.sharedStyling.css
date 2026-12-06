@@ -1,0 +1,17 @@
+.foldbutton-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 1% 0;
+  margin: 1% 3%;
+}
+
+.button-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.button-content {
+  display: flex;
+  justify-content: flex-end;
+}

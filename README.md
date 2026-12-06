@@ -19,9 +19,14 @@ For the character to work properly, you need a head/mouth area and a body. The h
 
 Open "Command Prompt" and type: `cd {the location of the folder}` — put the location of the folder where you placed it after the `cd` (for example, `cd D:\Github\Virtual_video_avatar\Electron-app`).
 
-If after that you still see the old location where you started (usually something like `C:\Users\{user}`), you need to switch drives first. For me it's the D drive, so I type `D:` and then it will take you to the correct location.
+```sh
+npm ci
+npm start
+```
 
-Once you're in the Electron-app folder, type: `npm start`. This starts the application. This comes with a default character that I use myself, along with a few settings:
+Once you're in the Electron-app folder, run `npm ci` the first time (or whenever you need to restore dependencies), then `npm start` to start the application. Node.js, which includes npm, is required; Electron does not need to be installed globally. The app comes with a default character and a few settings:
+
+In PowerShell, if script execution policy blocks `npm`, use `npm.cmd ci` and `npm.cmd start` instead.
 
 - **Button at the very top of the settings**: Hides all the settings for OBS
 - **"Click to talk"**: Picks up audio from your mic

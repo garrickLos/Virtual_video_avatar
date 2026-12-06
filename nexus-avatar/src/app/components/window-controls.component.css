@@ -1,0 +1,60 @@
+:host {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--window_controls_height);
+    z-index: 10;
+}
+
+.custom-titlebar {
+    height: var(--window_controls_height);
+    /* background: linear-gradient(90deg, #ffffff, #ffffff); */
+    background-color: transparent;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    color: rgb(0, 0, 0);
+
+    user-select: none;
+
+    overflow-y: hidden;
+}
+
+.logo-button {
+    background-color: unset;
+    border: 0;
+    cursor: pointer;
+}
+
+.logo {
+    height: 20px;
+    /* Zorgt dat je niet de afbeelding wegsleept in plaats van het
+venster */
+    pointer-events: none;
+
+    border-radius: 5px;
+}
+
+.window-dressup {
+    width: 25%;
+
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 2%;
+
+    font-size: 0.9rem;
+
+    >.styling {
+        display: flex;
+        content: center;
+        align-items: center;
+
+        >img {
+            min-width: calc(var(--window_controls_height) - 10px);
+            min-height: calc(var(--window_controls_height) - 10px);
+        }
+    }
+}

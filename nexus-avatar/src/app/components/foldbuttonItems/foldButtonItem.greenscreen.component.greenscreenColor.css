@@ -1,0 +1,26 @@
+.color-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 0 solid rgba(255, 255, 255, 0);
+  cursor: pointer;
+  outline: unset;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  border-radius: 5px;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch,
+.color-input::-moz-color-swatch {
+  border: none;
+  border-radius: 0.4rem;
+}
+
+.color-input:focus {
+  border-color: var(--primary-hover);
+  background: #ffffff;
+}

@@ -1,0 +1,26 @@
+<header class="custom-titlebar" data-tauri-drag-region (mousedown)="startDragging($event)">
+    <section class="window-dressup">
+        <div class="styling">
+            <button class="logo-button" (click)="appSettings()">
+                <img src="assets/nexusAvatar_logo_v1.svg" alt="Logo" class="logo" />
+            </button>
+            <!-- <span class="title-text">Mijn App</span> -->
+        </div>
+    </section>
+    <section class="window-controls">
+        <div>
+            <app-button buttonId="minimize-button" ariaLabel="Minimaliseren"
+                [classes]="['window-control-button', 'minimize']" (click)="minimize()" onkeypress="">
+                <img src="../../assets/app_buttons/minimize-logo-v1.svg" alt="minimize button for the app">
+            </app-button>
+            <app-button buttonId="maximize-button" ariaLabel="Maximaliseren"
+                [classes]="['window-control-button', 'maximize']" (click)="maximize()" onkeypress="">
+                <img src="../../assets/app_buttons/maximize-logo-v2.svg" alt="maximize button for the app">
+            </app-button>
+            <app-button buttonId="close-button" ariaLabel="Sluiten" [classes]="['window-control-button', 'close']"
+                (click)="close()" onkeypress="">
+                <img src="../../assets/app_buttons/close-logo-v1.svg" alt="closing button for the app">
+            </app-button>
+        </div>
+    </section>
+</header>

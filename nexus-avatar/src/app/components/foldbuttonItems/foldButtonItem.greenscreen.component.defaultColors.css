@@ -1,0 +1,29 @@
+.default-colors {
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  gap: 2px;
+}
+
+.default-color-item>button {
+  width: 45px;
+  height: 45px;
+  margin: 2px;
+  border: 0;
+  border-radius: 5px;
+}
+
+.default-color-item>button:hover {
+  cursor: pointer;
+}
+
+#default_1 {
+  background-color: var(--chroma-green);
+}
+
+#default_2 {
+  background-color: var(--chroma-magenta);
+}
+
+#default_3 {
+  background-color: var(--chroma-blue);
+}
