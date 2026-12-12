@@ -74,6 +74,19 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     return Math.min(2, Math.max(0, scale));
   }
 
+  private debugDot = async () => {
+    const debugDotState = await this.store.getStoreItem("rotation_marker_active");
+    return this.normalizeDebugDot(debugDotState?.value);
+  }
+
+  private normalizeDebugDot(value: unknown): boolean {
+    const debugDot = typeof value === "boolean" ? value : Boolean(value);
+    if (!debugDot === null || debugDot === undefined) {
+      return false;
+    }
+    return debugDot;
+  }
+
   ngAfterViewInit(): void {
     void this.SetElementsScreen().catch((error: unknown) => {
       console.error("Could not initialize character screen:", error);
@@ -89,10 +102,11 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     this.unlistenBackgroundColor = await this.changed_background_color();
     this.unlistedCharacterScale = await this.changed_character_scale();
 
-    const [backgroundColor, character, characterScale] = await Promise.all([
+    const [backgroundColor, character, characterScale, debugDot] = await Promise.all([
       this.background_color(),
       this.characterArt(),
       this.characterScale(),
+      this.debugDot(),
     ]);
 
     if (!character.head || !character.body) {
