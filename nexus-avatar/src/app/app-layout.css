@@ -40,17 +40,17 @@ body {
     min-height: 0;
     min-width: 0;
 
-    display: grid;
+    /* display: grid;
 
-    grid-template-columns: 1fr 2fr;
-    grid-template-areas: "settings-wrap character-stage";
-    overflow: hidden;
+    grid-template-columns: 55% 1fr;
+    grid-template-areas: "settings-wrap character-stage"; */
+    overflow: hidden; 
     background: var(--greenscreen_color);
 }
 
-@media (max-width: 1000px) {
+/* @media (max-width: 1000px) {
     .scene {
-        grid-template-columns: 1fr 0fr 1fr;
-        grid-template-areas: "settings-wrap . character-stage";
+        grid-template-columns: 55% 1fr;
+        grid-template-areas: "settings-wrap character-stage";
     }
-}
+} */

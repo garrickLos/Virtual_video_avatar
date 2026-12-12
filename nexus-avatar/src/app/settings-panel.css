@@ -277,10 +277,13 @@ input {
    ========================================= */
 @media (max-width: 1000px) {
     #settings-wrap {
-        width: 75%;
+        width: 100%;
         gap: 5%;
-        /* Minder extreme witruimte */
         margin-top: 10%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
     }
 
     #settings {

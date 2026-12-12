@@ -11,12 +11,10 @@
     height: 100%;
     
     min-width: 30rem;
-    width: 35rem;
 
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    overflow: hidden;
     position: relative;
 }
 
@@ -83,8 +81,6 @@
     object-fit: contain;
     z-index: 1;
     pointer-events: auto;
-
-    border: 1px solid blue;
 }
 
 .character-body {
