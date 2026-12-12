@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FoldButtonComponent } from "./components/foldButton.component";
-import { FbCharacterImagePath, FbCharacterScaling, FbDefaultColors, FbGreenscreenColors } from "./components/foldbuttonItems/_index";
+import { FbCharacterSettings, FbGreenscreenSettings } from "./components/foldbuttonItems/_index";
 import { tauriStore } from "./tauriStore/tauriStore";
 
 const components_path: string = "./components"
@@ -9,10 +9,8 @@ const components_path: string = "./components"
   selector: "app-settings-screen",
   imports: [
     FoldButtonComponent,
-    FbDefaultColors,
-    FbGreenscreenColors,
-    FbCharacterScaling,
-    FbCharacterImagePath,
+    FbGreenscreenSettings,
+    FbCharacterSettings,
   ],
   templateUrl: "./window.settingsscreen.html",
   styleUrls: [
@@ -38,6 +36,11 @@ export class SettingsScreenComponent {
   private characterScale = async (): Promise<number> => {
     const item = await this.store.getStoreItem("character_scale_input");
     return item?.value ?? 1;
+  }
+
+  private debugDotState = async (): Promise<boolean> => {
+    const item = await this.store.getStoreItem("rotation_marker_active");
+    return typeof item?.value === "boolean" ? item.value : false;
   }
 
   constructor(){}
@@ -66,14 +69,23 @@ export class SettingsScreenComponent {
     await this.store.setStoreItem("character_scale_input", Number(scale));
   }
 
+  public async DebugDotToggle(debugState: boolean): Promise<void> {
+    await this.store.setStoreItem("rotation_marker_active", debugState);
+  }
+
   private async SetElementScreen(): Promise<void> {
 
-    const [GreenScreen_color, characterScale] = await Promise.all([
+    const [GreenScreen_color, characterScale, debugDotState] = await Promise.all([
       this.GreenScreen_color(),
-      this.characterScale()
+      this.characterScale(),
+      this.debugDotState()
     ]);
 
     document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
     document.getElementById("character_scaler_input")?.setAttribute("value", String(characterScale));
+    const debugButton = document.getElementById("debugButton") as HTMLInputElement | null;
+    if (debugButton) {
+      debugButton.checked = debugDotState;
+    }
   }
 }

@@ -3,19 +3,17 @@
     <body id="settings_screen">
         <foldButtonComponent buttonId="greenScreenButton" cssClass="closed">
             <span slot="button-header">Green screen settings</span>
-            <app-fold-button-item-greenscreen-color 
-            slot="button-content" 
-            (backgroundColorChanged)="ChangedBackgroundColor_input($event)"></app-fold-button-item-greenscreen-color>
-            <app-fold-button-item-default-colors 
+            <app-fold-button-item-greenscreen-settings
             slot="button-content"
-            (defaultBackgroundColorSelected)="DefaultBackgroundColor($event)"></app-fold-button-item-default-colors>
+            (backgroundColorChanged)="ChangedBackgroundColor_input($event)"
+            (defaultBackgroundColorSelected)="DefaultBackgroundColor($event)"></app-fold-button-item-greenscreen-settings>
         </foldButtonComponent>
         <foldButtonComponent buttonId="characterSettingsButton" cssClass="">
             <span slot="button-header">Character settings</span>
-            <app-fold-button-item-character-scaling 
+            <app-fold-button-item-character-settings 
             slot="button-content"
-            (FoldButtonScalingCharacter)="CharacterScaling($event)"></app-fold-button-item-character-scaling>
-            <app-fold-button-item-character-image-path slot="button-content"></app-fold-button-item-character-image-path>
+            (FoldButtonScalingCharacter)="CharacterScaling($event)"
+            (FoldButtonDebugButtonToggle)="DebugDotToggle($event)"></app-fold-button-item-character-settings>
         </foldButtonComponent>
     </body>
 </main>

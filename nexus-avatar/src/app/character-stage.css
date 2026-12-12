@@ -5,6 +5,10 @@
    minimum meer - dat was de hoofdoorzaak van de
    overflow op kleine schermen.
    ========================================= */
+:root {
+    --debug-dot-visibility: hidden;
+}
+
 .character-stage {
     grid-area: character-stage;
     min-height: 0;
@@ -98,8 +102,6 @@
 }
 
 #debug-stip {
-    --visibility: none;
-
     position: absolute;
     left: var(--origin_x);
     top: var(--origin_y);
@@ -115,5 +117,5 @@
     z-index: 999;
     pointer-events: none;
 
-    visibility: var(--visibility);
+    visibility: var(--debug-dot-visibility);
 }

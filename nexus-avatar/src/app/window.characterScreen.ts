@@ -20,11 +20,16 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private store = new tauriStore(); 
   private unlistenBackgroundColor?: () => void;
   private unlistedCharacterScale?: () => void;
+  private unlistedDebugDot?: () => void;
+
+  private static background_color_storeKey = "background_color";
+  private static character_scale_storekey = "character_scale_input";
+  private static character_debugDot_storekey = "rotation_marker_active";
 
   constructor(){}
 
   private background_color = async (): Promise<string> => {
-    const item = await this.store.getStoreItem("background_color");
+    const item = await this.store.getStoreItem(CharacterScreenComponent.background_color_storeKey);
     return item?.value ?? "";
   }
   private characterArt = async (): Promise<character_art> => {
@@ -38,7 +43,7 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private changed_background_color = async () => {
-    return await this.store.keyStoreChange("background_color", (item) => {
+    return await this.store.keyStoreChange(CharacterScreenComponent.background_color_storeKey, (item) => {
       document.documentElement.style.setProperty(
         "--app-background", item?.value?.toString() ?? "",
       )
@@ -49,7 +54,7 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private changed_character_scale = async () => {
-    return await this.store.keyStoreChange("character_scale_input", (item) => {
+    return await this.store.keyStoreChange(CharacterScreenComponent.character_scale_storekey, (item) => {
       const scale = this.normalizeCharacterScale(item?.value);
       document.documentElement.style.setProperty(
         "--character_scale", String(scale),
@@ -60,8 +65,14 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  private changed_debugDotToggle = async () => {
+    return await this.store.keyStoreChange(CharacterScreenComponent.character_debugDot_storekey, (item) => {
+      this.setDebugDotVisibility(this.normalizeDebugDot(item?.value));
+    })
+  }
+
   private characterScale = async () => {
-    const characterScale = await this.store.getStoreItem("character_scale_input");
+    const characterScale = await this.store.getStoreItem(CharacterScreenComponent.character_scale_storekey);
 
     return this.normalizeCharacterScale(characterScale?.value);
   }
@@ -75,16 +86,19 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private debugDot = async () => {
-    const debugDotState = await this.store.getStoreItem("rotation_marker_active");
+    const debugDotState = await this.store.getStoreItem(CharacterScreenComponent.character_debugDot_storekey);
     return this.normalizeDebugDot(debugDotState?.value);
   }
 
   private normalizeDebugDot(value: unknown): boolean {
-    const debugDot = typeof value === "boolean" ? value : Boolean(value);
-    if (!debugDot === null || debugDot === undefined) {
-      return false;
-    }
-    return debugDot;
+    return typeof value === "boolean" ? value : false;
+  }
+
+  private setDebugDotVisibility(isActive: boolean): void {
+    document.documentElement.style.setProperty(
+      "--debug-dot-visibility",
+      isActive ? "visible" : "hidden",
+    );
   }
 
   ngAfterViewInit(): void {
@@ -96,11 +110,13 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.unlistenBackgroundColor?.();
     this.unlistedCharacterScale?.();
+    this.unlistedDebugDot?.();
   }
 
   private async SetElementsScreen(): Promise<void> {
     this.unlistenBackgroundColor = await this.changed_background_color();
     this.unlistedCharacterScale = await this.changed_character_scale();
+    this.unlistedDebugDot = await this.changed_debugDotToggle();
 
     const [backgroundColor, character, characterScale, debugDot] = await Promise.all([
       this.background_color(),
@@ -122,6 +138,8 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
 
     document.documentElement.style.setProperty("--character_scale", String(characterScale));
     document.documentElement.style.setProperty("--character_picture_scale", String(characterScale));
+
+    this.setDebugDotVisibility(debugDot);
   }
 
   greetingMessage = signal("");
