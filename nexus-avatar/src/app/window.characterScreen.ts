@@ -19,6 +19,9 @@ interface character_art {
 export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private store = new tauriStore(); 
   private unlistenBackgroundColor?: () => void;
+  private unlistedCharacterScale?: () => void;
+
+  constructor(){}
 
   private background_color = async (): Promise<string> => {
     const item = await this.store.getStoreItem("background_color");
@@ -34,8 +37,6 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     };
   }
 
-  constructor(){}
-
   private changed_background_color = async () => {
     return await this.store.keyStoreChange("background_color", (item) => {
       document.documentElement.style.setProperty(
@@ -47,6 +48,32 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  private changed_character_scale = async () => {
+    return await this.store.keyStoreChange("character_scale_input", (item) => {
+      const scale = this.normalizeCharacterScale(item?.value);
+      document.documentElement.style.setProperty(
+        "--character_scale", String(scale),
+      )
+      document.documentElement.style.setProperty(
+        "--character_picture_scale", String(scale),
+      );
+    })
+  }
+
+  private characterScale = async () => {
+    const characterScale = await this.store.getStoreItem("character_scale_input");
+
+    return this.normalizeCharacterScale(characterScale?.value);
+  }
+
+  private normalizeCharacterScale(value: unknown): number {
+    const scale = typeof value === "number" ? value : Number(value);
+    if (!Number.isFinite(scale)) {
+      return 1;
+    }
+    return Math.min(2, Math.max(0, scale));
+  }
+
   ngAfterViewInit(): void {
     void this.SetElementsScreen().catch((error: unknown) => {
       console.error("Could not initialize character screen:", error);
@@ -55,14 +82,17 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.unlistenBackgroundColor?.();
+    this.unlistedCharacterScale?.();
   }
 
   private async SetElementsScreen(): Promise<void> {
     this.unlistenBackgroundColor = await this.changed_background_color();
+    this.unlistedCharacterScale = await this.changed_character_scale();
 
-    const [backgroundColor, character] = await Promise.all([
+    const [backgroundColor, character, characterScale] = await Promise.all([
       this.background_color(),
       this.characterArt(),
+      this.characterScale(),
     ]);
 
     if (!character.head || !character.body) {
@@ -75,6 +105,9 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     document.getElementById("character_head")?.setAttribute("src", character.head);
     document.getElementById("character_body")?.setAttribute("src", character.body);
     new CircleCropRunner([".character-head", ".character-body"]);
+
+    document.documentElement.style.setProperty("--character_scale", String(characterScale));
+    document.documentElement.style.setProperty("--character_picture_scale", String(characterScale));
   }
 
   greetingMessage = signal("");

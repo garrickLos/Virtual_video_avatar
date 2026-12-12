@@ -23,9 +23,9 @@
   --standard-font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --origin_x: 50%;
-  --origin_y: 15%;
+  --origin_y: 54%;
   --character_scale: 1;
-  --character_picture_scale: auto;
+  --character_picture_scale: 1;
   --window_controls_height: 30px;
 
   --app-background: linear-gradient(to bottom right,

@@ -35,6 +35,11 @@ export class SettingsScreenComponent {
     return item?.value ?? "";
   }
 
+  private characterScale = async (): Promise<number> => {
+    const item = await this.store.getStoreItem("character_scale_input");
+    return item?.value ?? 1;
+  }
+
   constructor(){}
 
   ngAfterViewInit(): void {
@@ -45,6 +50,7 @@ export class SettingsScreenComponent {
 
   ngOnDestroy(): void {
     this.GreenScreen_color?.();
+    this.characterScale?.();
   }
 
   public async ChangedBackgroundColor_input(color: string): Promise<void> {
@@ -56,12 +62,18 @@ export class SettingsScreenComponent {
     this.ChangedBackgroundColor_input(color);
   }
 
+  public async CharacterScaling(scale: string): Promise<void> {
+    await this.store.setStoreItem("character_scale_input", Number(scale));
+  }
+
   private async SetElementScreen(): Promise<void> {
 
-    const [GreenScreen_color] = await Promise.all([
-      this.GreenScreen_color()
+    const [GreenScreen_color, characterScale] = await Promise.all([
+      this.GreenScreen_color(),
+      this.characterScale()
     ]);
 
     document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
+    document.getElementById("character_scaler_input")?.setAttribute("value", String(characterScale));
   }
 }
