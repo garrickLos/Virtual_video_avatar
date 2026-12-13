@@ -42,9 +42,29 @@ export class SettingsScreenComponent {
     return typeof item?.value === "boolean" ? item.value : false;
   }
 
-  // private debugDotPosX = async (): Promise<number> => {
-  //   const item = await this.store.getStoreItem("");
-  // }
+  private debugDotPosX = async (): Promise<number> => {
+    const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_posX);
+    return this.normalizeDebugDotPosition(item?.value, 0.5);
+  }
+
+  private debugDotPosY = async (): Promise<number> => {
+    const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_posY);
+    return this.normalizeDebugDotPosition(item?.value, 0.54);
+  }
+
+  private normalizeDebugDotPosition(value: unknown, fallback: number): number {
+    const position = typeof value === "number"
+      ? value
+      : typeof value === "string" && value.trim() !== ""
+        ? Number(value)
+        : NaN;
+
+    if (!Number.isFinite(position)) {
+      return fallback;
+    }
+
+    return Math.min(1, Math.max(0.01, position));
+  }
 
   constructor(){}
 
@@ -76,19 +96,49 @@ export class SettingsScreenComponent {
     await this.store.setStoreItem(tauriStore_items.rotation_marker_active, debugState);
   }
 
+  public async DebugDotPosX(debugDotPosX: number): Promise<void> {
+    const position = this.normalizeDebugDotPosition(debugDotPosX, 0.5);
+    const input = document.getElementById("debug-dot-pos-x") as HTMLInputElement | null;
+    if (input) {
+      input.value = String(position);
+    }
+    await this.store.setStoreItem(tauriStore_items.rotation_marker_posX, position);
+  }
+
+  public async DebugDotPosY(debugDotPosY: number): Promise<void> {
+    const position = this.normalizeDebugDotPosition(debugDotPosY, 0.54);
+    const input = document.getElementById("debug-dot-pos-y") as HTMLInputElement | null;
+    if (input) {
+      input.value = String(position);
+    }
+    await this.store.setStoreItem(tauriStore_items.rotation_marker_posY, position);
+  }
+
   private async SetElementScreen(): Promise<void> {
 
-    const [GreenScreen_color, characterScale, debugDotState] = await Promise.all([
+    const [GreenScreen_color, characterScale, debugDotState, debugDotPosX, debugDotPosY] = await Promise.all([
       this.GreenScreen_color(),
       this.characterScale(),
       this.debugDotState(),
+      this.debugDotPosX(),
+      this.debugDotPosY(),
     ]);
 
     document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
     document.getElementById("character_scaler_input")?.setAttribute("value", String(characterScale));
     const debugButton = document.getElementById("debugButton") as HTMLInputElement | null;
+    
     if (debugButton) {
       debugButton.checked = debugDotState;
+    }
+
+    const debugDotPosXInput = document.getElementById("debug-dot-pos-x") as HTMLInputElement | null;
+    const debugDotPosYInput = document.getElementById("debug-dot-pos-y") as HTMLInputElement | null;
+    if (debugDotPosXInput) {
+      debugDotPosXInput.value = String(debugDotPosX);
+    }
+    if (debugDotPosYInput) {
+      debugDotPosYInput.value = String(debugDotPosY);
     }
   }
 }

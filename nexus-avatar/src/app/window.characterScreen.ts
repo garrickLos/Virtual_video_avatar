@@ -10,6 +10,8 @@ interface character_art {
   body: string,
 }
 
+type DebugDotPositionAxis = "x" | "y";
+
 @Component({
   selector: "app-character-screen",
   imports: [ButtonComponent, talkingButtonComponent],
@@ -21,6 +23,8 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private unlistenBackgroundColor?: () => void;
   private unlistedCharacterScale?: () => void;
   private unlistedDebugDot?: () => void;
+  private unlistedDebugDotPosX?: () => void;
+  private unlistedDebugDotPosY?: () => void;
 
   constructor(){}
 
@@ -67,6 +71,18 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     })
   }
 
+  private changed_debugDotPositionX = async () => {
+    return await this.store.keyStoreChange(tauriStore_items.rotation_marker_posX, (item) => {
+      this.setDebugDotPosition(this.normalizeDebugDotPosition(item?.value, 0.5), "x");
+    })
+  }
+
+  private changed_debugDotPositionY = async () => {
+    return await this.store.keyStoreChange(tauriStore_items.rotation_marker_posY, (item) => {
+      this.setDebugDotPosition(this.normalizeDebugDotPosition(item?.value, 0.54), "y");
+    })
+  }
+
   private characterScale = async () => {
     const characterScale = await this.store.getStoreItem(tauriStore_items.character_scale_input);
 
@@ -86,14 +102,45 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     return this.normalizeDebugDot(debugDotState?.value);
   }
 
+  private debugDotPosX = async () => {
+    const debugDotPosition = await this.store.getStoreItem(tauriStore_items.rotation_marker_posX);
+    return this.normalizeDebugDotPosition(debugDotPosition?.value, 0.5);
+  }
+
+  private debugDotPosY = async () => {
+    const debugDotPosition = await this.store.getStoreItem(tauriStore_items.rotation_marker_posY);
+    return this.normalizeDebugDotPosition(debugDotPosition?.value, 0.54);
+  }
+
   private normalizeDebugDot(value: unknown): boolean {
     return typeof value === "boolean" ? value : false;
+  }
+
+  private normalizeDebugDotPosition(value: unknown, baseNumber: number): number {
+    const position = typeof value === "number"
+      ? value
+      : typeof value === "string" && value.trim() !== ""
+        ? Number(value)
+        : NaN;
+
+    if (!Number.isFinite(position)) {
+      return baseNumber;
+    }
+
+    return Math.min(1, Math.max(0.01, position));
   }
 
   private setDebugDotVisibility(isActive: boolean): void {
     document.documentElement.style.setProperty(
       "--debug-dot-visibility",
       isActive ? "visible" : "hidden",
+    );
+  }
+
+  private setDebugDotPosition(value: number, axis: DebugDotPositionAxis): void {
+    document.documentElement.style.setProperty(
+      `--origin_${axis}`,
+      `${value * 100}%`,
     );
   }
 
@@ -107,18 +154,24 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     this.unlistenBackgroundColor?.();
     this.unlistedCharacterScale?.();
     this.unlistedDebugDot?.();
+    this.unlistedDebugDotPosX?.();
+    this.unlistedDebugDotPosY?.();
   }
 
   private async SetElementsScreen(): Promise<void> {
     this.unlistenBackgroundColor = await this.changed_background_color();
     this.unlistedCharacterScale = await this.changed_character_scale();
     this.unlistedDebugDot = await this.changed_debugDotToggle();
+    this.unlistedDebugDotPosX = await this.changed_debugDotPositionX();
+    this.unlistedDebugDotPosY = await this.changed_debugDotPositionY();
 
-    const [backgroundColor, character, characterScale, debugDot] = await Promise.all([
+    const [backgroundColor, character, characterScale, debugDot, debugDotPosX, debugDotPosY] = await Promise.all([
       this.background_color(),
       this.characterArt(),
       this.characterScale(),
       this.debugDot(),
+      this.debugDotPosX(),
+      this.debugDotPosY(),
     ]);
 
     if (!character.head || !character.body) {
@@ -136,6 +189,9 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     document.documentElement.style.setProperty("--character_picture_scale", String(characterScale));
 
     this.setDebugDotVisibility(debugDot);
+
+    this.setDebugDotPosition(debugDotPosX, "x");
+    this.setDebugDotPosition(debugDotPosY, "y");
   }
 
   greetingMessage = signal("");
