@@ -1,42 +1,23 @@
 import { cropImageToSquare } from "./imageCropper.js";
 
 export class CircleCropRunner {
-  private static readonly processedImages = new WeakSet<HTMLImageElement>();
-  private started = false;
   private imageClasses: string = "";
 
   constructor(imageClasses: string[]) {
     this.imageClasses = imageClasses.join(", ");
-
-    this.runOnce();
   }
 
-  private runOnce(): void {
-    if (this.started) {
-      return;
-    }
-
-    this.started = true;
+  async run(): Promise<void> {
     const elements = document.querySelectorAll(this.imageClasses);
     const images = Array.from(elements).filter(
       (element): element is HTMLImageElement => element instanceof HTMLImageElement,
     );
 
-    const pendingImages: HTMLImageElement[] = [];
-    for (const image of images) {
-      if (CircleCropRunner.processedImages.has(image)) {
-        continue;
-      }
-
-      CircleCropRunner.processedImages.add(image);
-      pendingImages.push(image);
+    if (images.length === 0) {
+      throw new Error("Could not find any character images to crop.");
     }
 
-    if (pendingImages.length > 0) {
-      void this.cropImagesWhenReady(pendingImages).catch((error: unknown) => {
-        console.error("Could not crop character images:", error);
-      });
-    }
+    await this.cropImagesWhenReady(images);
   }
 
   private async cropImagesWhenReady(images: HTMLImageElement[]): Promise<void> {
@@ -52,7 +33,7 @@ export class CircleCropRunner {
       throw new Error("The character body image has no stage frame.");
     }
 
-    const frameSize = body.offsetWidth;
+    const frameSize = frame.clientWidth;
     if (frameSize === 0) {
       throw new Error("Could not determine the character stage frame size.");
     }
