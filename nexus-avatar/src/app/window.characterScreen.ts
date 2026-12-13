@@ -3,7 +3,7 @@ import { ButtonComponent } from "./components/button.component";
 import { talkingButtonComponent } from "./components/talking-button/talking-button.component";
 import { openSpecificWindow } from "./window.characterScreen.components";
 import { CircleCropRunner } from "./ImageCropper/CircleCropRunner";
-import { tauriStore } from "./tauriStore/tauriStore";
+import { tauriStore, tauriStore_items } from "./tauriStore/tauri_index";
 
 interface character_art {
   head: string,
@@ -22,19 +22,15 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private unlistedCharacterScale?: () => void;
   private unlistedDebugDot?: () => void;
 
-  private static background_color_storeKey = "background_color";
-  private static character_scale_storekey = "character_scale_input";
-  private static character_debugDot_storekey = "rotation_marker_active";
-
   constructor(){}
 
   private background_color = async (): Promise<string> => {
-    const item = await this.store.getStoreItem(CharacterScreenComponent.background_color_storeKey);
+    const item = await this.store.getStoreItem(tauriStore_items.background_color);
     return item?.value ?? "";
   }
   private characterArt = async (): Promise<character_art> => {
-    const character_head = await this.store.getStoreItem("head_picture");
-    const character_body = await this.store.getStoreItem("body_picture");
+    const character_head = await this.store.getStoreItem(tauriStore_items.head_picture);
+    const character_body = await this.store.getStoreItem(tauriStore_items.body_picture);
 
     return {
       head: character_head?.value?.toString() ?? "",
@@ -43,7 +39,7 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private changed_background_color = async () => {
-    return await this.store.keyStoreChange(CharacterScreenComponent.background_color_storeKey, (item) => {
+    return await this.store.keyStoreChange(tauriStore_items.background_color, (item) => {
       document.documentElement.style.setProperty(
         "--app-background", item?.value?.toString() ?? "",
       )
@@ -54,7 +50,7 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private changed_character_scale = async () => {
-    return await this.store.keyStoreChange(CharacterScreenComponent.character_scale_storekey, (item) => {
+    return await this.store.keyStoreChange(tauriStore_items.character_scale_input, (item) => {
       const scale = this.normalizeCharacterScale(item?.value);
       document.documentElement.style.setProperty(
         "--character_scale", String(scale),
@@ -66,13 +62,13 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private changed_debugDotToggle = async () => {
-    return await this.store.keyStoreChange(CharacterScreenComponent.character_debugDot_storekey, (item) => {
+    return await this.store.keyStoreChange(tauriStore_items.rotation_marker_active, (item) => {
       this.setDebugDotVisibility(this.normalizeDebugDot(item?.value));
     })
   }
 
   private characterScale = async () => {
-    const characterScale = await this.store.getStoreItem(CharacterScreenComponent.character_scale_storekey);
+    const characterScale = await this.store.getStoreItem(tauriStore_items.character_scale_input);
 
     return this.normalizeCharacterScale(characterScale?.value);
   }
@@ -86,7 +82,7 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   }
 
   private debugDot = async () => {
-    const debugDotState = await this.store.getStoreItem(CharacterScreenComponent.character_debugDot_storekey);
+    const debugDotState = await this.store.getStoreItem(tauriStore_items.rotation_marker_active);
     return this.normalizeDebugDot(debugDotState?.value);
   }
 

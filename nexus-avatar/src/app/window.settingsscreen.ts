@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { FoldButtonComponent } from "./components/foldButton.component";
 import { FbCharacterSettings, FbGreenscreenSettings } from "./components/foldbuttonItems/_index";
-import { tauriStore } from "./tauriStore/tauriStore";
+import { tauriStore, tauriStore_items } from "./tauriStore/tauri_index";
 
 const components_path: string = "./components"
 
@@ -22,26 +22,29 @@ const components_path: string = "./components"
 
 export class SettingsScreenComponent {
   private store = new tauriStore();
-  private unlistenBackgroundColor?: () => void;
 
   private get colorPicker_el(): HTMLInputElement | null {
     return document.getElementById("greenscreen-color-input") as HTMLInputElement | null;
   }
 
   private GreenScreen_color = async (): Promise<string> => {
-    const item = await this.store.getStoreItem("background_color");
+    const item = await this.store.getStoreItem(tauriStore_items.background_color);
     return item?.value ?? "";
   }
 
   private characterScale = async (): Promise<number> => {
-    const item = await this.store.getStoreItem("character_scale_input");
+    const item = await this.store.getStoreItem(tauriStore_items.character_scale_input);
     return item?.value ?? 1;
   }
 
   private debugDotState = async (): Promise<boolean> => {
-    const item = await this.store.getStoreItem("rotation_marker_active");
+    const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_active);
     return typeof item?.value === "boolean" ? item.value : false;
   }
+
+  // private debugDotPosX = async (): Promise<number> => {
+  //   const item = await this.store.getStoreItem("");
+  // }
 
   constructor(){}
 
@@ -57,7 +60,7 @@ export class SettingsScreenComponent {
   }
 
   public async ChangedBackgroundColor_input(color: string): Promise<void> {
-    await this.store.setStoreItem("background_color", color);
+    await this.store.setStoreItem(tauriStore_items.background_color, color);
   }
 
   public async DefaultBackgroundColor(color: string): Promise<void> {
@@ -66,11 +69,11 @@ export class SettingsScreenComponent {
   }
 
   public async CharacterScaling(scale: string): Promise<void> {
-    await this.store.setStoreItem("character_scale_input", Number(scale));
+    await this.store.setStoreItem(tauriStore_items.character_scale_input, Number(scale));
   }
 
   public async DebugDotToggle(debugState: boolean): Promise<void> {
-    await this.store.setStoreItem("rotation_marker_active", debugState);
+    await this.store.setStoreItem(tauriStore_items.rotation_marker_active, debugState);
   }
 
   private async SetElementScreen(): Promise<void> {
@@ -78,7 +81,7 @@ export class SettingsScreenComponent {
     const [GreenScreen_color, characterScale, debugDotState] = await Promise.all([
       this.GreenScreen_color(),
       this.characterScale(),
-      this.debugDotState()
+      this.debugDotState(),
     ]);
 
     document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
