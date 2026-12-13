@@ -8,14 +8,16 @@
             (backgroundColorChanged)="ChangedBackgroundColor_input($event)"
             (defaultBackgroundColorSelected)="DefaultBackgroundColor($event)"></app-fold-button-item-greenscreen-settings>
         </foldButtonComponent>
-        <foldButtonComponent buttonId="characterSettingsButton" cssClass="">
+        <foldButtonComponent buttonId="characterSettingsButton" cssClass="closed">
             <span slot="button-header">Character settings</span>
             <app-fold-button-item-character-settings 
             slot="button-content"
             (FoldButtonScalingCharacter)="CharacterScaling($event)"
             (FoldButtonDebugButtonToggle)="DebugDotToggle($event)"
             (FoldButtonDebutDotPosition_x)="DebugDotPosX($event)"
-            (FoldButtonDebutDotPosition_y)="DebugDotPosY($event)"></app-fold-button-item-character-settings>
+            (FoldButtonDebutDotPosition_y)="DebugDotPosY($event)"
+            (headPictureChanged)="HeadPictureChanged($event)"
+            (bodyPictureChanged)="BodyPictureChanged($event)"></app-fold-button-item-character-settings>
         </foldButtonComponent>
     </body>
 </main>

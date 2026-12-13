@@ -25,6 +25,9 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private unlistedDebugDot?: () => void;
   private unlistedDebugDotPosX?: () => void;
   private unlistedDebugDotPosY?: () => void;
+  private unlistenHeadPicture?: () => void;
+  private unlistenBodyPicture?: () => void;
+  private characterArtUpdateQueue: Promise<void> = Promise.resolve();
 
   constructor(){}
 
@@ -40,6 +43,43 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
       head: character_head?.value?.toString() ?? "",
       body: character_body?.value?.toString() ?? "",
     };
+  }
+
+  private changed_head_picture = async () => {
+    return await this.store.keyStoreChange(tauriStore_items.head_picture, () => {
+      void this.queueCharacterArtRefresh();
+    });
+  }
+
+  private changed_body_picture = async () => {
+    return await this.store.keyStoreChange(tauriStore_items.body_picture, () => {
+      void this.queueCharacterArtRefresh();
+    });
+  }
+
+  private queueCharacterArtRefresh(): Promise<void> {
+    const update = this.characterArtUpdateQueue.then(async () => {
+      const character = await this.characterArt();
+      if (!character.head || !character.body) {
+        throw new Error("Character image paths are missing from the store.");
+      }
+
+      const headImage = document.getElementById("character_head");
+      const bodyImage = document.getElementById("character_body");
+      if (!(headImage instanceof HTMLImageElement) || !(bodyImage instanceof HTMLImageElement)) {
+        throw new Error("Could not find the character image elements.");
+      }
+
+      headImage.src = character.head;
+      bodyImage.src = character.body;
+      await new CircleCropRunner([".character-head", ".character-body"]).run();
+    });
+
+    this.characterArtUpdateQueue = update.catch((error: unknown) => {
+      console.error("Could not update character images:", error);
+    });
+
+    return this.characterArtUpdateQueue;
   }
 
   private changed_background_color = async () => {
@@ -156,6 +196,8 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     this.unlistedDebugDot?.();
     this.unlistedDebugDotPosX?.();
     this.unlistedDebugDotPosY?.();
+    this.unlistenHeadPicture?.();
+    this.unlistenBodyPicture?.();
   }
 
   private async SetElementsScreen(): Promise<void> {
@@ -164,26 +206,21 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
     this.unlistedDebugDot = await this.changed_debugDotToggle();
     this.unlistedDebugDotPosX = await this.changed_debugDotPositionX();
     this.unlistedDebugDotPosY = await this.changed_debugDotPositionY();
+    this.unlistenHeadPicture = await this.changed_head_picture();
+    this.unlistenBodyPicture = await this.changed_body_picture();
 
-    const [backgroundColor, character, characterScale, debugDot, debugDotPosX, debugDotPosY] = await Promise.all([
+    const [backgroundColor, characterScale, debugDot, debugDotPosX, debugDotPosY] = await Promise.all([
       this.background_color(),
-      this.characterArt(),
       this.characterScale(),
       this.debugDot(),
       this.debugDotPosX(),
       this.debugDotPosY(),
     ]);
 
-    if (!character.head || !character.body) {
-      throw new Error("Character image paths are missing from the store.");
-    }
-
     document.documentElement.style.setProperty("--app-background", backgroundColor);
     document.documentElement.style.setProperty("--greenscreen_color", backgroundColor);
 
-    document.getElementById("character_head")?.setAttribute("src", character.head);
-    document.getElementById("character_body")?.setAttribute("src", character.body);
-    new CircleCropRunner([".character-head", ".character-body"]);
+    await this.queueCharacterArtRefresh();
 
     document.documentElement.style.setProperty("--character_scale", String(characterScale));
     document.documentElement.style.setProperty("--character_picture_scale", String(characterScale));

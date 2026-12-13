@@ -114,6 +114,14 @@ export class SettingsScreenComponent {
     await this.store.setStoreItem(tauriStore_items.rotation_marker_posY, position);
   }
 
+  public async HeadPictureChanged(imageData: string): Promise<void> {
+    await this.store.setStoreItem(tauriStore_items.head_picture, imageData);
+  }
+
+  public async BodyPictureChanged(imageData: string): Promise<void> {
+    await this.store.setStoreItem(tauriStore_items.body_picture, imageData);
+  }
+
   private async SetElementScreen(): Promise<void> {
 
     const [GreenScreen_color, characterScale, debugDotState, debugDotPosX, debugDotPosY] = await Promise.all([
