@@ -42,8 +42,8 @@ venster */
     width: 25%;
 
     display: grid;
-    grid-template-columns: 50px 1fr;
-    gap: 2%;
+    grid-template-rows: 50px 1fr;
+    gap: 50%;
 
     font-size: 0.9rem;
 
@@ -52,9 +52,48 @@ venster */
         content: center;
         align-items: center;
 
+        flex-direction: row;
+
         >img {
             min-width: calc(var(--window_controls_height) - 10px);
             min-height: calc(var(--window_controls_height) - 10px);
         }
     }
+
+    >.app-settings {
+        height: 30px;
+        max-height: 100%;
+        background-color: antiquewhite;
+
+        border-radius: 5px;
+        box-shadow: 0 6px 6px 5px rgb(0 0 255 / 0.2);
+
+        position: fixed;
+        top: 30px;
+
+        transition: height 0.3s ease;
+
+        overflow-y: hidden;
+
+        >.app-settings-item {
+            min-width: 130px;
+            width: auto;
+            display: flex;
+            justify-content: center;
+            height: 30px;
+        }
+    }
+
+    >.app-settings.closed {
+        height: 0;
+        overflow: hidden;
+
+        box-shadow: 0 0 0 0 rgba(0, 0, 255, 0);
+    }
+}
+
+.control-bar-item path {
+    color: black;
+    stroke: currentColor;
+    stroke-width: 0px;
 }

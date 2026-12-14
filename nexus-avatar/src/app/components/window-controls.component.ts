@@ -12,6 +12,9 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 export class WindowControlsComponent {
   appSettings(): void {
     console.log("Clicked the app settings");
+    const el = document.getElementById("app-settings-dropdown");
+
+    el?.classList.toggle("closed");
   }
 
   minimize(): Promise<void> {
