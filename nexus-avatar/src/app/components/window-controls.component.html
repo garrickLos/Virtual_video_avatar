@@ -1,4 +1,4 @@
-<header class="custom-titlebar" data-tauri-drag-region (mousedown)="startDragging($event)">
+<header class="custom-titlebar" (mousedown)="startDragging($event)">
     <section class="window-dressup">
         <div class="styling">
             <button class="logo-button" (mousedown)="$event.stopPropagation()" (click)="appSettings()">
@@ -6,9 +6,11 @@
             </button>
             <span class="title-text"></span>
         </div>
-        <div class="app-settings " id="app-settings-dropdown">
+        <div class="app-settings closed" id="app-settings-dropdown">
             <div class="app-settings-item">
-                <span>app settings</span>
+                <span id="app-settings-item-appVersion" aria-label="App-versie">
+                    app settings: {{ currentVersion }}
+                </span>
             </div>
         </div>
     </section>

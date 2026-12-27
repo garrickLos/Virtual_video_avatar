@@ -6,34 +6,54 @@ const fs = require('fs');
 
 const args = process.argv.slice(2);
 const frontendPath = path.resolve(__dirname, '..', 'nexus-avatar');
+const nodeModulesPath = path.join(frontendPath, 'node_modules');
 
-if (args[0] === 'f' && args[1] === 'start') {
-    if (!fs.existsSync(frontendPath)) {
-        console.error('Fout: De map bestaat niet:', frontendPath);
-        process.exit(1);
+function runNpm(npmArgs) {
+    return new Promise((resolve, reject) => {
+        const child = spawn('npm', npmArgs, {
+            cwd: frontendPath,
+            stdio: 'inherit',
+            shell: process.platform === 'win32'
+        });
+
+        child.once('error', reject);
+        child.once('close', (code, signal) => {
+            if (code === 0) {
+                resolve();
+            } else {
+                reject(new Error(signal
+                    ? `npm ${npmArgs.join(' ')} stopped by signal ${signal}`
+                    : `npm ${npmArgs.join(' ')} exited with code ${code}`));
+            }
+        });
+    });
+}
+
+async function main() {
+    if (args[0] !== 'f' || args[1] !== 'start') {
+        console.error('Gebruik: vra f start');
+        process.exitCode = 2;
+        return;
     }
 
-    console.log('Frontend is starting....', frontendPath);
+    if (!fs.existsSync(frontendPath)) {
+        throw new Error(`Frontendmap niet gevonden: ${frontendPath}`);
+    }
 
-    // Gebruik 'npm.cmd' op Windows en 'npm' op Mac/Linux
-    const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+    if (!fs.existsSync(path.join(frontendPath, 'package-lock.json'))) {
+        throw new Error(`package-lock.json niet gevonden in: ${frontendPath}`);
+    }
 
-    // Pas 'dev' hieronder aan naar 'start' als jouw frontend 'npm start' gebruikt!
-    const child = spawn(npmCmd, ['run', 'tauri', 'dev'], {
-        cwd: frontendPath,
-        stdio: 'inherit',
-        shell: true
-    });
+    if (!fs.existsSync(nodeModulesPath)) {
+        console.log('Eerste keer opstarten: dependencies installeren met npm ci...');
+        await runNpm(['ci']);
+    }
 
-    child.on('error', (err) => {
-        console.error('Error with starting of the frontend:', err);
-    });
-
-    child.on('close', (code) => {
-        if (code !== 0) {
-            console.log(`Het proces is gestopt met foutcode: ${code}`);
-        }
-    });
-} else {
-    console.log('Unknown command. Use command: `vra f start`');
+    console.log('Frontend starten:', frontendPath);
+    await runNpm(['run', 'tauri', 'dev']);
 }
+
+main().catch((error) => {
+    console.error('Fout bij het starten van de frontend:', error.message);
+    process.exitCode = 1;
+});

@@ -1,6 +1,14 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { ButtonComponent } from "./button.component";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { getVersion } from "@tauri-apps/api/app";
+import { timer } from "rxjs";
+import { error } from "node:console";
+
+interface Tag {
+  name: string;
+  zipball_url: string;
+}
 
 @Component({
   selector: "app-window-controls",
@@ -9,12 +17,56 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
   templateUrl: "./window-controls.component.html",
   styleUrl: "./window-controls.component.css",
 })
-export class WindowControlsComponent {
+export class WindowControlsComponent implements OnInit {
+  currentVersion = "";
+  reloadInterval = 300;
+
+  ngOnInit(): void {
+    getVersion()
+      .then((versie) => (this.currentVersion = versie))
+      .catch((err) => console.error(err));
+
+    timer(0, this.reloadInterval * 1000).subscribe(() => {
+      void this.getCurrentVersion();
+    });
+  }
+
   appSettings(): void {
-    console.log("Clicked the app settings");
     const el = document.getElementById("app-settings-dropdown");
 
     el?.classList.toggle("closed");
+  }
+
+  async getCurrentVersion(): Promise<void> {
+    try {
+      const versions = await this.getLatestVersion("garrickLos/Virtual_video_avatar", 5);
+
+      if (this.currentVersion < versions.name) {
+        console.log(`new version available: ${versions.name}`);
+      }
+
+    } catch (err) {
+      console.error("Failed to get the current version:", err);
+    }
+  }
+
+  async github(url: string): Promise<Response> {
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "versie-downloader",
+    };
+
+    const res = await fetch(url, { headers });
+    if (!res.ok) {
+      throw new Error(`GitHub gaf ${res.status} ${res.statusText} voor ${url}`);
+    }
+    return res;
+  }
+
+  async getLatestVersion(repo: string, amount: number): Promise<Tag> {
+    const res = await this.github(`https://api.github.com/repos/${repo}/tags?per_page=${amount}`);
+    const [versie] = (await res.json()) as Tag[];
+    return versie;
   }
 
   minimize(): Promise<void> {
@@ -32,7 +84,7 @@ export class WindowControlsComponent {
   startDragging(event: MouseEvent): Promise<void> | undefined {
     if (
       event.target instanceof Element &&
-      event.target.closest(".window-controls")
+      event.target.closest(".window-controls, .app-settings")
     ) {
       return;
     }
