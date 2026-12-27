@@ -12,7 +12,8 @@ fi
 
 BUMP_TYPE="${1:-patch}"
 PREID="${2:-alpha}"
-ELECTRON_DIR="$REPO_ROOT/Electron-app"
+APP_DIR="nexus-avatar"
+ELECTRON_DIR="$REPO_ROOT/$APP_DIR"
 
 cd "$ELECTRON_DIR"
 if [[ "$BUMP_TYPE" == "prerelease" ]]; then
@@ -24,11 +25,11 @@ fi
 VERSION="$(node -p "require('./package.json').version")"
 cd "$REPO_ROOT"
 
-node - "$REPO_ROOT" "$VERSION" <<'NODE'
+node - "$REPO_ROOT" "$APP_DIR" "$VERSION" <<'NODE'
 const fs = require("node:fs");
 const path = require("node:path");
 
-const [repoRoot, version] = process.argv.slice(2);
+const [repoRoot, appDir, version] = process.argv.slice(2);
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(repoRoot, relativePath), "utf8"));
@@ -41,20 +42,20 @@ function writeJson(relativePath, value) {
   );
 }
 
-const packageJson = readJson("nexus-avatar/package.json");
+const packageJson = readJson(`${appDir}/package.json`);
 packageJson.version = version;
-writeJson("nexus-avatar/package.json", packageJson);
+writeJson(`${appDir}/package.json`, packageJson);
 
-const packageLock = readJson("nexus-avatar/package-lock.json");
+const packageLock = readJson(`${appDir}/package-lock.json`);
 packageLock.version = version;
 packageLock.packages[""].version = version;
-writeJson("nexus-avatar/package-lock.json", packageLock);
+writeJson(`${appDir}/package-lock.json`, packageLock);
 
-const tauriConfig = readJson("nexus-avatar/src-tauri/tauri.conf.json");
+const tauriConfig = readJson(`${appDir}/src-tauri/tauri.conf.json`);
 tauriConfig.version = version;
-writeJson("nexus-avatar/src-tauri/tauri.conf.json", tauriConfig);
+writeJson(`${appDir}/src-tauri/tauri.conf.json`, tauriConfig);
 
-const cargoTomlPath = path.join(repoRoot, "nexus-avatar/src-tauri/Cargo.toml");
+const cargoTomlPath = path.join(repoRoot, appDir, "src-tauri", "Cargo.toml");
 const cargoToml = fs.readFileSync(cargoTomlPath, "utf8");
 const packageName = cargoToml.match(/^name\s*=\s*"([^"]+)"/m)?.[1];
 if (!packageName) {
@@ -70,7 +71,7 @@ fs.writeFileSync(
   cargoToml.replace(packageVersion, (_, prefix, suffix) => `${prefix}${version}${suffix}`),
 );
 
-const cargoLockPath = path.join(repoRoot, "nexus-avatar/src-tauri/Cargo.lock");
+const cargoLockPath = path.join(repoRoot, appDir, "src-tauri", "Cargo.lock");
 const cargoLock = fs.readFileSync(cargoLockPath, "utf8");
 const escapedName = packageName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const lockPackageVersion = new RegExp(
@@ -95,21 +96,17 @@ if git -C "$REPO_ROOT" show-ref --verify --quiet "refs/tags/v$VERSION"; then
 fi
 
 git -C "$REPO_ROOT" add -- \
-  Electron-app/package.json \
-  Electron-app/package-lock.json \
-  nexus-avatar/package.json \
-  nexus-avatar/package-lock.json \
-  nexus-avatar/src-tauri/Cargo.toml \
-  nexus-avatar/src-tauri/Cargo.lock \
-  nexus-avatar/src-tauri/tauri.conf.json
+  "$APP_DIR/package.json" \
+  "$APP_DIR/package-lock.json" \
+  "$APP_DIR/src-tauri/Cargo.toml" \
+  "$APP_DIR/src-tauri/Cargo.lock" \
+  "$APP_DIR/src-tauri/tauri.conf.json"
 git -C "$REPO_ROOT" commit -m "chore: bump version to $VERSION" -- \
-  Electron-app/package.json \
-  Electron-app/package-lock.json \
-  nexus-avatar/package.json \
-  nexus-avatar/package-lock.json \
-  nexus-avatar/src-tauri/Cargo.toml \
-  nexus-avatar/src-tauri/Cargo.lock \
-  nexus-avatar/src-tauri/tauri.conf.json
+  "$APP_DIR/package.json" \
+  "$APP_DIR/package-lock.json" \
+  "$APP_DIR/src-tauri/Cargo.toml" \
+  "$APP_DIR/src-tauri/Cargo.lock" \
+  "$APP_DIR/src-tauri/tauri.conf.json"
 git -C "$REPO_ROOT" tag -a "v$VERSION" -m "Release v$VERSION"
 git -C "$REPO_ROOT" push --follow-tags
 
