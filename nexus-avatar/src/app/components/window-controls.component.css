@@ -29,12 +29,16 @@
     cursor: pointer;
 
     >.logo-button-notification {
-        height: 12px;
+        height: 10px;
         
         background-color: red;
         border-radius: 50px;
         
         aspect-ratio: 1;
+
+        position: fixed;
+        left: 35px;
+        top: 10px;
     }
 
     >.logo-button-notification.closed {

@@ -2,7 +2,7 @@
     <section class="window-dressup">
         <div class="styling">
             <button class="logo-button" (mousedown)="$event.stopPropagation()" (click)="appSettings()">
-                <div class="notification_button logo-button-notification "></div>
+                <div id="logo-button-notification" class="notification_button logo-button-notification closed"></div>
                 <img src="assets/nexusAvatar_logo_v1.svg" alt="Logo" class="logo" />
             </button>
             <span class="title-text"></span>
@@ -19,7 +19,6 @@
         <div>
             <app-button buttonId="minimize-button" ariaLabel="Minimaliseren"
                 [classes]="['window-control-button', 'minimize']" (click)="minimize()" onkeypress="">
-                <!-- <img src="../../assets/app_buttons/minimize-logo-v1.svg" alt="minimize button for the app"> -->
                 <svg class="control-bar-item" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path id="minimize-button-svg-path"
                         fill="currentColor" />
@@ -27,7 +26,6 @@
             </app-button>
             <app-button buttonId="maximize-button" ariaLabel="Maximaliseren"
                 [classes]="['window-control-button', 'maximize']" (click)="maximize()" onkeypress="">
-                <!-- <img src="../../assets/app_buttons/maximize-logo-v2.svg" alt="maximize button for the app"> -->
                 <svg class="control-bar-item" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4 6V12H6V8L10 8V6H4Z" fill="currentColor" />
                     <path d="M20 18H14V16H18V12H20V18Z" fill="currentColor" />
@@ -37,7 +35,6 @@
             </app-button>
             <app-button buttonId="close-button" ariaLabel="Sluiten" [classes]="['window-control-button', 'close']"
                 (click)="close()" onkeypress="">
-                <!-- <img src="../../assets/app_buttons/close-logo-v1.svg" alt="closing button for the app"> -->
                 <svg class="control-bar-item" viewBox="0 0 24 24" fill="" xmlns="http://www.w3.org/2000/svg">
                     <path id="close-button-svg-path"
                         fill="currentColor" />

@@ -23,14 +23,17 @@ export class WindowControlsComponent implements OnInit {
 
   ngOnInit(): void {
     getVersion()
-      .then((versie) => (this.currentVersion = versie))
+      .then((version) => {
+        this.currentVersion = version;
+        void this.getCurrentVersion();
+      })
       .catch((err) => console.error(err));
 
     this.setControlIcon("minimize-button-svg-path", read_json("window-control-button-minimize-icon"));
     this.setControlIcon("maximize-button-svg-path", read_json("window-control-button-maximize-icon"));
     this.setControlIcon("close-button-svg-path", read_json("window-control-button-close-icon"));
 
-    timer(0, this.reloadInterval * 1000).subscribe(() => {
+    timer(this.reloadInterval * 1000, this.reloadInterval * 1000).subscribe(() => {
       void this.getCurrentVersion();
     });
   }
@@ -44,14 +47,39 @@ export class WindowControlsComponent implements OnInit {
   async getCurrentVersion(): Promise<void> {
     try {
       const versions = await this.getLatestVersion("garrickLos/Virtual_video_avatar", 5);
+      const versionComparison = this.compareVersions(versions.name, this.currentVersion);
 
-      if (this.currentVersion < versions.name) {
+      if (versionComparison > 0) {
         console.log(`new version available: ${versions.name}`);
       }
 
+      const notificationEl = document.getElementById("logo-button-notification");
+      notificationEl?.classList.toggle("closed", versionComparison <= 0);
     } catch (err) {
       console.error("Failed to get the current version:", err);
     }
+  }
+
+  private compareVersions(firstVersion: string, secondVersion: string): number {
+    const parseVersion = (version: string): number[] => {
+      const match = /^v?(\d+)\.(\d+)\.(\d+)$/i.exec(version.trim());
+      if (!match) {
+        throw new Error(`Invalid version format: ${version}`);
+      }
+
+      return match.slice(1).map(Number);
+    };
+
+    const first = parseVersion(firstVersion);
+    const second = parseVersion(secondVersion);
+
+    for (let index = 0; index < first.length; index++) {
+      if (first[index] !== second[index]) {
+        return first[index] < second[index] ? -1 : 1;
+      }
+    }
+
+    return 0;
   }
 
   async github(url: string): Promise<Response> {
