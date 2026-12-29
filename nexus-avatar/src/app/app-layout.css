@@ -40,17 +40,10 @@ body {
     min-height: 0;
     min-width: 0;
 
-    /* display: grid;
-
-    grid-template-columns: 55% 1fr;
-    grid-template-areas: "settings-wrap character-stage"; */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "settings-wrap character-stage";
+    gap: var(--spacing-md);
     overflow: hidden; 
     background: var(--greenscreen_color);
 }
-
-/* @media (max-width: 1000px) {
-    .scene {
-        grid-template-columns: 55% 1fr;
-        grid-template-areas: "settings-wrap character-stage";
-    }
-} */

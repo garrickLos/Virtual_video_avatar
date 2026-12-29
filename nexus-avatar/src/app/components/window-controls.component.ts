@@ -3,7 +3,7 @@ import { ButtonComponent } from "./button.component";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { getVersion } from "@tauri-apps/api/app";
 import { timer } from "rxjs";
-import { error } from "node:console";
+import { read_json } from "./shared/index";
 
 interface Tag {
   name: string;
@@ -25,6 +25,10 @@ export class WindowControlsComponent implements OnInit {
     getVersion()
       .then((versie) => (this.currentVersion = versie))
       .catch((err) => console.error(err));
+
+    this.setControlIcon("minimize-button-svg-path", read_json("window-control-button-minimize-icon"));
+    this.setControlIcon("maximize-button-svg-path", read_json("window-control-button-maximize-icon"));
+    this.setControlIcon("close-button-svg-path", read_json("window-control-button-close-icon"));
 
     timer(0, this.reloadInterval * 1000).subscribe(() => {
       void this.getCurrentVersion();
@@ -67,6 +71,17 @@ export class WindowControlsComponent implements OnInit {
     const res = await this.github(`https://api.github.com/repos/${repo}/tags?per_page=${amount}`);
     const [versie] = (await res.json()) as Tag[];
     return versie;
+  }
+
+  setControlIcon(icon_id: string, svg_path_d: string): void {
+    const el = document.getElementById(icon_id);
+
+    if (el) {
+      el?.setAttribute(
+        "d",
+        svg_path_d
+      );
+    }
   }
 
   minimize(): Promise<void> {

@@ -26,7 +26,7 @@
   --origin_y: 54%;
   --character_scale: 1;
   --character_picture_scale: 1;
-  --window_controls_height: 30px;
+  --window_controls_height: 50px;
 
   --app-background: linear-gradient(to bottom right,
       color-mix(var(--secondary-color) 65%, rgb(255, 255, 255) 70%),

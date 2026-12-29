@@ -27,6 +27,20 @@
     background-color: unset;
     border: 0;
     cursor: pointer;
+
+    >.logo-button-notification {
+        height: 12px;
+        
+        background-color: red;
+        border-radius: 50px;
+        
+        aspect-ratio: 1;
+    }
+
+    >.logo-button-notification.closed {
+        width: 0;
+        height: 0;
+    }
 }
 
 .logo {
