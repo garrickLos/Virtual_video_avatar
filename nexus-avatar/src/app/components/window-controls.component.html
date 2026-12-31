@@ -1,7 +1,12 @@
 <header class="custom-titlebar" (mousedown)="startDragging($event)">
   <section class="window-dressup">
     <div class="styling">
-      <button class="logo-button" (mousedown)="$event.stopPropagation()" (click)="appSettings()">
+      <button
+        type="button"
+        class="logo-button"
+        (mousedown)="$event.stopPropagation()"
+        (click)="appSettings()"
+      >
         <div
           id="logo-button-notification"
           class="notification_button logo-button-notification closed"

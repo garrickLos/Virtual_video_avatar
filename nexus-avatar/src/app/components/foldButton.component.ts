@@ -3,7 +3,7 @@ import { Component, Input } from "@angular/core";
 import { Fold_OpenClosed } from "./foldButton.component.action";
 
 @Component({
-  selector: "foldButtonComponent",
+  selector: "app-fold-button",
   imports: [NgClass],
   templateUrl: "./foldButton.component.html",
   styleUrls: ["./foldButton.component.css"],

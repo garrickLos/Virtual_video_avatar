@@ -7,3 +7,15 @@ export const tauriStore_items = {
   rotation_marker_posX: "rotation_marker_posX",
   rotation_marker_posY: "rotation_marker_posY",
 } as const;
+
+export interface TauriStoreValueMap {
+  head_picture: string;
+  body_picture: string;
+  background_color: string;
+  character_scale_input: number;
+  rotation_marker_active: boolean;
+  rotation_marker_posX: number;
+  rotation_marker_posY: number;
+}
+
+export type TauriStoreKey = keyof TauriStoreValueMap;

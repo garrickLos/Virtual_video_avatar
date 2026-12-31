@@ -82,6 +82,10 @@ body {
   overflow: hidden;
 }
 
+input {
+  border-radius: 5px;
+}
+
 /* --- Chroma key toggle --- */
 .stream-toggle {
   grid-area: toggle_button;
@@ -122,10 +126,6 @@ body {
   border-radius: var(--radius-md);
 
   backdrop-filter: blur(4px);
-}
-
-input {
-  border-radius: 5px;
 }
 
 /* --- Containers voor de inputs --- */

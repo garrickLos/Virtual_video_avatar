@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { join } from "@tauri-apps/api/path";
 import { load, type Store } from "@tauri-apps/plugin-store";
+import type { TauriStoreKey, TauriStoreValueMap } from "./tauriStoreTypes";
 
 export class tauriStore {
   private store!: Store;
@@ -16,24 +17,29 @@ export class tauriStore {
     this.store = await load(storePath, { autoSave: false });
   }
 
-  async setStoreItem(key: string, value: any) {
+  async setStoreItem<K extends TauriStoreKey>(key: K, value: TauriStoreValueMap[K]) {
     await this.ready;
-    await this.store.set(key, { value: value });
+    await this.store.set(key, { value });
     await this.store.save();
   }
 
-  async getStoreItem(key: string): Promise<{ value: any } | undefined> {
+  async getStoreItem<K extends TauriStoreKey>(
+    key: K,
+  ): Promise<{ value: TauriStoreValueMap[K] } | undefined> {
     await this.ready;
-    return await this.store.get<{ value: any }>(key);
+    return await this.store.get<{ value: TauriStoreValueMap[K] }>(key);
   }
 
   async saveStoreItem() {
     await this.store.save();
   }
 
-  async keyStoreChange(key: string, callback: (value: { value: any } | undefined) => void) {
+  async keyStoreChange<K extends TauriStoreKey>(
+    key: K,
+    callback: (value: { value: TauriStoreValueMap[K] } | undefined) => void,
+  ) {
     await this.ready;
-    return await this.store.onKeyChange<{ value: any }>(key, callback);
+    return await this.store.onKeyChange<{ value: TauriStoreValueMap[K] }>(key, callback);
   }
 
   async fillStore(): Promise<void> {
@@ -52,16 +58,18 @@ export class tauriStore {
     this.saveStoreItem();
   }
 
-  async readConfig(): Promise<Record<string, any>> {
-    const characterScreenJson: Record<string, any> = {};
+  async readConfig(): Promise<Record<string, unknown>> {
     const response = await fetch("/assets/app_settings/app_settings.json");
 
     if (!response.ok) {
       throw new Error(`Config laden mislukt: ${response.status}`);
     }
 
-    const config = (await response.json()) as Record<string, any>;
+    const config: unknown = await response.json();
+    if (config === null || typeof config !== "object" || Array.isArray(config)) {
+      throw new Error("Config laden mislukt: de inhoud moet een JSON-object zijn.");
+    }
 
-    return config;
+    return config as Record<string, unknown>;
   }
 }

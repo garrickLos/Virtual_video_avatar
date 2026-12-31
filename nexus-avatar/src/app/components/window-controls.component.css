@@ -67,7 +67,7 @@ venster */
 
   > .styling {
     display: flex;
-    content: center;
+    justify-content: center;
     align-items: center;
 
     flex-direction: row;

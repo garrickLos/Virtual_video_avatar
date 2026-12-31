@@ -70,7 +70,7 @@ export function mic_input(
         char_el.style.setProperty("--pos_y", `${mondheight}px`);
 
         setTimeout(() => {
-          let mondhoek;
+          let mondhoek: number;
           if (rotate_left) {
             mondhoek = -spraak_levels;
             rotate_left = false;

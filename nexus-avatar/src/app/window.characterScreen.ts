@@ -29,8 +29,6 @@ export class CharacterScreenComponent implements AfterViewInit, OnDestroy {
   private unlistenBodyPicture?: () => void;
   private characterArtUpdateQueue: Promise<void> = Promise.resolve();
 
-  constructor() {}
-
   private background_color = async (): Promise<string> => {
     const item = await this.store.getStoreItem(tauriStore_items.background_color);
     return item?.value ?? "";

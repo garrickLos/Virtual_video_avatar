@@ -62,8 +62,6 @@ export class SettingsScreenComponent {
     return Math.min(1, Math.max(0.01, position));
   }
 
-  constructor() {}
-
   ngAfterViewInit(): void {
     void this.SetElementScreen().catch((error: unknown) => {
       console.error("Could not initialize character screen:", error);

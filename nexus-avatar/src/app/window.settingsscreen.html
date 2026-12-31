@@ -1,14 +1,14 @@
 <main class="container">
   <body id="settings_screen">
-    <foldButtonComponent buttonId="greenScreenButton" cssClass="closed">
+    <app-fold-button buttonId="greenScreenButton" cssClass="closed">
       <span slot="button-header">Green screen settings</span>
       <app-fold-button-item-greenscreen-settings
         slot="button-content"
         (backgroundColorChanged)="ChangedBackgroundColor_input($event)"
         (defaultBackgroundColorSelected)="DefaultBackgroundColor($event)"
       ></app-fold-button-item-greenscreen-settings>
-    </foldButtonComponent>
-    <foldButtonComponent buttonId="characterSettingsButton" cssClass="closed">
+    </app-fold-button>
+    <app-fold-button buttonId="characterSettingsButton" cssClass="closed">
       <span slot="button-header">Character settings</span>
       <app-fold-button-item-character-settings
         slot="button-content"
@@ -19,6 +19,6 @@
         (headPictureChanged)="HeadPictureChanged($event)"
         (bodyPictureChanged)="BodyPictureChanged($event)"
       ></app-fold-button-item-character-settings>
-    </foldButtonComponent>
+    </app-fold-button>
   </body>
 </main>

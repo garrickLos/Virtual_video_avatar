@@ -6,10 +6,7 @@ type DebugDotPositionType = "position_x" | "position_y";
   selector: "app-fold-button-item-character-settings",
   standalone: true,
   templateUrl: "./foldButtonItem.Character.component.settings.html",
-  styleUrls: [
-    "./foldbutton.component.sharedStyling.css",
-    "./foldButtonItem.Character.component.scaling.css",
-  ],
+  styleUrls: ["./foldbutton.component.sharedStyling.css"],
 })
 export class FoldButtonItemCharacterSettingsComponent {
   @Output() FoldButtonScalingCharacter = new EventEmitter<string>();

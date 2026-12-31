@@ -58,8 +58,7 @@
 
   /* Het draaipunt en de rotatie */
   transform-origin: var(--origin_x) var(--origin_y);
-  translate: 0 /* x axis */
-    clamp(-10px, var(--pos_y), 0px);
+  translate: 0 /* x axis */ clamp(-10px, var(--pos_y), 0px);
   /* y axis*/
   transform: rotate(clamp(var(--min-rotate-deg), var(--huidige-rotatie), var(--max-rotate-deg)));
   transition:

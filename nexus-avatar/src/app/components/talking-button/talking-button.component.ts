@@ -4,7 +4,7 @@ import { Talking } from "./setting.talkin-Button.Action";
 import type { TalkingButtonState } from "./talking-button.interfaces";
 
 @Component({
-  selector: "talkingButton",
+  selector: "app-talking-button",
   imports: [ButtonComponent],
   templateUrl: "./talking-button.component.html",
   styleUrls: ["../button.component.css", "./talking-button.component.css"],

@@ -1,4 +1,3 @@
-// @ts-expect-error -- icons.json is bundled as an application asset but is outside tsconfig.app.json's include list
 import iconJson from "../../../assets/icons.json";
 
 export function read_json(jsonitem: string): string {
