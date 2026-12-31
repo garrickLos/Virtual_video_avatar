@@ -1,5 +1,4 @@
 <main class="container">
-
   <body id="character_screen" class="scene">
     <section id="settings-wrap">
       <label id="stream-toggle" class="stream-toggle">
@@ -10,12 +9,16 @@
       <div id="settings" [class.hidden]="settingsHidden">
         <talkingButton></talkingButton>
 
-        <app-button buttonId="Character settings" (click)="openSettingsWindow($event)" [classes]="['floating-faq-btn']">
+        <app-button
+          buttonId="Character settings"
+          (click)="openSettingsWindow($event)"
+          [classes]="['floating-faq-btn']"
+        >
           Character settings
         </app-button>
 
-        <!-- <app-button buttonId="new_FAQWindow" [classes]="['floating-faq-btn']">
-          Documentation (FAQ)
+        <!-- <app-button buttonId="new_FAQWindow" [classes]="['floating-faq-btn']">
+          Documentation (FAQ)
         </app-button> -->
       </div>
     </section>

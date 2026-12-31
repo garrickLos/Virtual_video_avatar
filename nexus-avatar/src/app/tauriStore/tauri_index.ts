@@ -1,3 +1,2 @@
-export { tauriStore_items } from "./tauriStoreTypes"
-
-export { tauriStore } from "./tauriStore"
+export { tauriStore } from "./tauriStore";
+export { tauriStore_items } from "./tauriStoreTypes";

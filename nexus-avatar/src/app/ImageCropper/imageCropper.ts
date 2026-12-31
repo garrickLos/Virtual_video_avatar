@@ -5,10 +5,7 @@ export interface CroppedImage {
   side: number;
 }
 
-export function cropImageToSquare(
-  image: HTMLImageElement,
-  alphaThreshold = 0,
-): CroppedImage {
+export function cropImageToSquare(image: HTMLImageElement, alphaThreshold = 0): CroppedImage {
   if (!Number.isInteger(alphaThreshold) || alphaThreshold < 0 || alphaThreshold > 255) {
     throw new RangeError("alphaThreshold must be an integer between 0 and 255.");
   }

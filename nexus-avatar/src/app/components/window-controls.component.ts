@@ -1,8 +1,8 @@
-import { Component, OnInit } from "@angular/core";
-import { ButtonComponent } from "./button.component";
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { Component, type OnInit } from "@angular/core";
 import { getVersion } from "@tauri-apps/api/app";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { timer } from "rxjs";
+import { ButtonComponent } from "./button.component";
 import { read_json } from "./shared/index";
 
 interface Tag {
@@ -29,8 +29,14 @@ export class WindowControlsComponent implements OnInit {
       })
       .catch((err) => console.error(err));
 
-    this.setControlIcon("minimize-button-svg-path", read_json("window-control-button-minimize-icon"));
-    this.setControlIcon("maximize-button-svg-path", read_json("window-control-button-maximize-icon"));
+    this.setControlIcon(
+      "minimize-button-svg-path",
+      read_json("window-control-button-minimize-icon"),
+    );
+    this.setControlIcon(
+      "maximize-button-svg-path",
+      read_json("window-control-button-maximize-icon"),
+    );
     this.setControlIcon("close-button-svg-path", read_json("window-control-button-close-icon"));
 
     timer(this.reloadInterval * 1000, this.reloadInterval * 1000).subscribe(() => {
@@ -51,8 +57,10 @@ export class WindowControlsComponent implements OnInit {
 
       if (versionComparison > 0) {
         const notificationEl = document.getElementById("logo-button-notification");
-        const newVersionNotificationText = document.getElementById("app-settings-item-appVersion-text");
-        
+        const newVersionNotificationText = document.getElementById(
+          "app-settings-item-appVersion-text",
+        );
+
         console.log(`new version available: ${versions.name}`);
 
         notificationEl?.classList.toggle("closed", versionComparison <= 0);
@@ -110,10 +118,7 @@ export class WindowControlsComponent implements OnInit {
     const el = document.getElementById(icon_id);
 
     if (el) {
-      el?.setAttribute(
-        "d",
-        svg_path_d
-      );
+      el?.setAttribute("d", svg_path_d);
     }
   }
 

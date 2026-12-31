@@ -6,7 +6,17 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "lint:ts-css": "biome check src/",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:html:templates": "htmlhint --config .htmlhintrc --ignore \"src/**/generated/**\" \"src/**/*.html\"",
+    "lint:html:document": "htmlhint --rules doctype-first,doctype-html5,attr-lowercase \"src/index.html\"",
+    "lint:html": "run-s --continue-on-error lint:html:templates lint:html:document",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "lint": "run-s --continue-on-error lint:ts-css lint:css lint:html typecheck",
+    "lint:fix:biome": "biome check --write src/",
+    "lint:fix:css": "stylelint --fix \"src/**/*.css\"",
+    "lint:fix": "run-s --continue-on-error lint:fix:biome lint:fix:css"
   },
   "private": true,
   "dependencies": {
@@ -26,8 +36,13 @@
     "@angular/build": "^22.2.6",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.6",
+    "@biomejs/biome": "^2.6.12",
     "@tauri-apps/cli": "^2",
     "@types/node": "^26.6.11",
+    "htmlhint": "^1.9.2",
+    "npm-run-all2": "^9.1.0",
+    "stylelint": "^18.3.0",
+    "stylelint-config-recommended": "^19.1.0",
     "typescript": "~6.0.3"
   },
   "allowScripts": {

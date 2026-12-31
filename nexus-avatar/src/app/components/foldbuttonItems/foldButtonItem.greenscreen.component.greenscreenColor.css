@@ -5,7 +5,9 @@
   border: 0 solid rgba(255, 255, 255, 0);
   cursor: pointer;
   outline: unset;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   border-radius: 5px;
 }

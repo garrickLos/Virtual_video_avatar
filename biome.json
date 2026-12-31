@@ -1,0 +1,21 @@
+{
+    "$schema": "https://biomejs.dev/schema/lates/schema.json",
+    "files": {
+        "includes": [
+            "src/**/*.ts",
+            "src/**/*.css",
+            "src/**/*.html"
+        ]
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": true
+        }
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 2
+    }
+}

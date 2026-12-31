@@ -1,5 +1,5 @@
-import { Component, Input } from "@angular/core";
 import { NgClass } from "@angular/common";
+import { Component, Input } from "@angular/core";
 import { Fold_OpenClosed } from "./foldButton.component.action";
 
 @Component({
@@ -9,10 +9,10 @@ import { Fold_OpenClosed } from "./foldButton.component.action";
   styleUrls: ["./foldButton.component.css"],
 })
 export class FoldButtonComponent {
-  @Input() buttonId: string = '';
-  @Input() cssClass: string = '';
+  @Input() buttonId: string = "";
+  @Input() cssClass: string = "";
 
   foldButton(el_id: string): void {
-    Fold_OpenClosed(el_id)
+    Fold_OpenClosed(el_id);
   }
 }

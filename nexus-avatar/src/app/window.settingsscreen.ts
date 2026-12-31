@@ -3,23 +3,18 @@ import { FoldButtonComponent } from "./components/foldButton.component";
 import { FbCharacterSettings, FbGreenscreenSettings } from "./components/foldbuttonItems/_index";
 import { tauriStore, tauriStore_items } from "./tauriStore/tauri_index";
 
-const components_path: string = "./components"
+const components_path: string = "./components";
 
 @Component({
   selector: "app-settings-screen",
-  imports: [
-    FoldButtonComponent,
-    FbGreenscreenSettings,
-    FbCharacterSettings,
-  ],
+  imports: [FoldButtonComponent, FbGreenscreenSettings, FbCharacterSettings],
   templateUrl: "./window.settingsscreen.html",
   styleUrls: [
     "./window.characterscreen.css",
     "./window.settingsscreen.css",
-    `${components_path}/foldButton.component.css`
+    `${components_path}/foldButton.component.css`,
   ],
 })
-
 export class SettingsScreenComponent {
   private store = new tauriStore();
 
@@ -30,34 +25,35 @@ export class SettingsScreenComponent {
   private GreenScreen_color = async (): Promise<string> => {
     const item = await this.store.getStoreItem(tauriStore_items.background_color);
     return item?.value ?? "";
-  }
+  };
 
   private characterScale = async (): Promise<number> => {
     const item = await this.store.getStoreItem(tauriStore_items.character_scale_input);
     return item?.value ?? 1;
-  }
+  };
 
   private debugDotState = async (): Promise<boolean> => {
     const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_active);
     return typeof item?.value === "boolean" ? item.value : false;
-  }
+  };
 
   private debugDotPosX = async (): Promise<number> => {
     const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_posX);
     return this.normalizeDebugDotPosition(item?.value, 0.5);
-  }
+  };
 
   private debugDotPosY = async (): Promise<number> => {
     const item = await this.store.getStoreItem(tauriStore_items.rotation_marker_posY);
     return this.normalizeDebugDotPosition(item?.value, 0.54);
-  }
+  };
 
   private normalizeDebugDotPosition(value: unknown, fallback: number): number {
-    const position = typeof value === "number"
-      ? value
-      : typeof value === "string" && value.trim() !== ""
-        ? Number(value)
-        : NaN;
+    const position =
+      typeof value === "number"
+        ? value
+        : typeof value === "string" && value.trim() !== ""
+          ? Number(value)
+          : NaN;
 
     if (!Number.isFinite(position)) {
       return fallback;
@@ -66,7 +62,7 @@ export class SettingsScreenComponent {
     return Math.min(1, Math.max(0.01, position));
   }
 
-  constructor(){}
+  constructor() {}
 
   ngAfterViewInit(): void {
     void this.SetElementScreen().catch((error: unknown) => {
@@ -123,19 +119,21 @@ export class SettingsScreenComponent {
   }
 
   private async SetElementScreen(): Promise<void> {
-
-    const [GreenScreen_color, characterScale, debugDotState, debugDotPosX, debugDotPosY] = await Promise.all([
-      this.GreenScreen_color(),
-      this.characterScale(),
-      this.debugDotState(),
-      this.debugDotPosX(),
-      this.debugDotPosY(),
-    ]);
+    const [GreenScreen_color, characterScale, debugDotState, debugDotPosX, debugDotPosY] =
+      await Promise.all([
+        this.GreenScreen_color(),
+        this.characterScale(),
+        this.debugDotState(),
+        this.debugDotPosX(),
+        this.debugDotPosY(),
+      ]);
 
     document.getElementById("greenscreen-color-input")?.setAttribute("value", GreenScreen_color);
-    document.getElementById("character_scaler_input")?.setAttribute("value", String(characterScale));
+    document
+      .getElementById("character_scaler_input")
+      ?.setAttribute("value", String(characterScale));
     const debugButton = document.getElementById("debugButton") as HTMLInputElement | null;
-    
+
     if (debugButton) {
       debugButton.checked = debugDotState;
     }

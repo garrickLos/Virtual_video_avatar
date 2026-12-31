@@ -4,7 +4,8 @@ import { appConfig } from "./app/app.config";
 import { tauriStore } from "./app/tauriStore/tauriStore";
 
 const store = new tauriStore();
-void store.fillStore()
+void store
+  .fillStore()
   .then(() => bootstrapApplication(AppComponent, appConfig))
   .catch((error: unknown) => {
     console.error(error);
