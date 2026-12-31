@@ -50,11 +50,16 @@ export class WindowControlsComponent implements OnInit {
       const versionComparison = this.compareVersions(versions.name, this.currentVersion);
 
       if (versionComparison > 0) {
+        const notificationEl = document.getElementById("logo-button-notification");
+        const newVersionNotificationText = document.getElementById("app-settings-item-appVersion-text");
+        
         console.log(`new version available: ${versions.name}`);
-      }
 
-      const notificationEl = document.getElementById("logo-button-notification");
-      notificationEl?.classList.toggle("closed", versionComparison <= 0);
+        notificationEl?.classList.toggle("closed", versionComparison <= 0);
+        if (newVersionNotificationText) {
+          newVersionNotificationText.textContent = `New Version available: ${versions.name}`;
+        }
+      }
     } catch (err) {
       console.error("Failed to get the current version:", err);
     }

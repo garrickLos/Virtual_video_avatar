@@ -119,6 +119,10 @@ venster */
     color: grey;
 
     text-align: start;
+
+    >#app-settings-item-appVersion-text {
+        color: red;
+    }
 }
 
 .control-bar-item path {
