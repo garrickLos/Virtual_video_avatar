@@ -8,6 +8,6 @@
     "outDir": "./out-tsc/app",
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "src/app/tauriStore"],
+  "include": ["src/**/*.ts", "src/**/*.json", "src/app/tauriStore"],
   "exclude": ["src/**/*.spec.ts"]
 }

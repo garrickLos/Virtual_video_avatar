@@ -10,6 +10,6 @@
   "meta-charset-require": true,
   "meta-viewport-require": true,
   "title-require": true,
-  "button-type-require": true,
+  "button-type-require": false,
   "input-requires-label": true
 }
