@@ -1,3 +1,3 @@
 export interface TalkingButtonState {
-  isTalking: boolean;
+	isTalking: boolean;
 }

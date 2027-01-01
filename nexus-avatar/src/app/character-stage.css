@@ -6,32 +6,32 @@
    overflow op kleine schermen.
    ========================================= */
 :root {
-  --debug-dot-visibility: hidden;
+	--debug-dot-visibility: hidden;
 }
 
 .character-stage {
-  grid-area: character-stage;
-  min-height: 0;
-  min-width: 0;
-  height: 100%;
+	grid-area: character-stage;
+	min-height: 0;
+	min-width: 0;
+	height: 100%;
 
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	position: relative;
 }
 
 /* De wrapper is het vierkante coordinate frame van de originele afbeeldingen.
    De cropper houdt die maat aan en plaatst de crops op hun oorspronkelijke offsets. */
 #entire_body {
-  position: relative;
-  display: inline-block;
-  width: min(100%, 100vh);
-  max-height: 100%;
-  max-width: 100%;
-  aspect-ratio: 1;
-  transform: scale(var(--character_scale));
-  transform-origin: bottom center;
+	position: relative;
+	display: inline-block;
+	width: min(100%, 100vh);
+	max-height: 100%;
+	max-width: 100%;
+	aspect-ratio: 1;
+	transform: scale(var(--character_scale));
+	transform-origin: bottom center;
 }
 
 /* #rotating en .head-stage zitten op hetzelfde element
@@ -39,79 +39,79 @@
    ze zijn hier samengevoegd i.p.v. los gedefinieerd - dat
    voorkomt dat de twee regels elkaars transform overschrijven. */
 #rotating {
-  --min-rotate-deg: 0deg;
-  /* Beetje gelimiteerd zodat zijn nek niet breekt */
-  --max-rotate-deg: 0deg;
-  --huidige-rotatie: 0deg;
-  --pos_y: 0px;
-  --transition_speed_y: 0s;
-  --transition_style_y: ease;
-  --transition_speed: 0.3s;
-  --transition_style: ease;
+	--min-rotate-deg: 0deg;
+	/* Beetje gelimiteerd zodat zijn nek niet breekt */
+	--max-rotate-deg: 0deg;
+	--huidige-rotatie: 0deg;
+	--pos_y: 0px;
+	--transition_speed_y: 0s;
+	--transition_style_y: ease;
+	--transition_speed: 0.3s;
+	--transition_style: ease;
 
-  /* Vult exact dezelfde box als #entire_body (= exact dezelfde
+	/* Vult exact dezelfde box als #entire_body (= exact dezelfde
        box als het lichaam), zodat kop en lichaam altijd op
        precies dezelfde coördinaten liggen. */
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+	position: absolute;
+	inset: 0;
+	z-index: 2;
 
-  /* Het draaipunt en de rotatie */
-  transform-origin: var(--origin_x) var(--origin_y);
-  translate: 0 /* x axis */ clamp(-10px, var(--pos_y), 0px);
-  /* y axis*/
-  transform: rotate(clamp(var(--min-rotate-deg), var(--huidige-rotatie), var(--max-rotate-deg)));
-  transition:
-    translate var(--transition_speed_y) var(--transition_style_y),
-    transform var(--transition_speed) var(--transition_style);
+	/* Het draaipunt en de rotatie */
+	transform-origin: var(--origin_x) var(--origin_y);
+	translate: 0 /* x axis */ clamp(-10px, var(--pos_y), 0px);
+	/* y axis*/
+	transform: rotate(clamp(var(--min-rotate-deg), var(--huidige-rotatie), var(--max-rotate-deg)));
+	transition:
+		translate var(--transition_speed_y) var(--transition_style_y),
+		transform var(--transition_speed) var(--transition_style);
 }
 
 .character-head {
-  /* De cropper positioneert het hoofd binnen het gedeelde bron-coordinatenvlak. */
-  height: 100%;
-  width: 100%;
-  max-width: 100%;
+	/* De cropper positioneert het hoofd binnen het gedeelde bron-coordinatenvlak. */
+	height: 100%;
+	width: 100%;
+	max-width: 100%;
 
-  display: block;
-  box-sizing: border-box;
+	display: block;
+	box-sizing: border-box;
 
-  position: absolute;
-  top: 0;
-  left: 0;
-  object-fit: contain;
-  z-index: 1;
-  pointer-events: auto;
+	position: absolute;
+	top: 0;
+	left: 0;
+	object-fit: contain;
+	z-index: 1;
+	pointer-events: auto;
 }
 
 .character-body {
-  /* Initiele maat bepaalt het vierkante coordinatenvlak voor de crops. */
-  display: block;
-  position: relative;
-  height: 100%;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  object-fit: contain;
-  z-index: 0;
-  pointer-events: auto;
+	/* Initiele maat bepaalt het vierkante coordinatenvlak voor de crops. */
+	display: block;
+	position: relative;
+	height: 100%;
+	width: 100%;
+	max-width: 100%;
+	aspect-ratio: 1;
+	box-sizing: border-box;
+	object-fit: contain;
+	z-index: 0;
+	pointer-events: auto;
 }
 
 #debug-stip {
-  position: absolute;
-  left: var(--origin_x);
-  top: var(--origin_y);
+	position: absolute;
+	left: var(--origin_x);
+	top: var(--origin_y);
 
-  width: 15px;
-  height: 15px;
-  background-color: red;
-  border: 3px solid white;
-  border-radius: 50%;
-  scale: 1;
+	width: 15px;
+	height: 15px;
+	background-color: red;
+	border: 3px solid white;
+	border-radius: 50%;
+	scale: 1;
 
-  transform: translate(-50%, -50%);
-  z-index: 999;
-  pointer-events: none;
+	transform: translate(-50%, -50%);
+	z-index: 999;
+	pointer-events: none;
 
-  visibility: var(--debug-dot-visibility);
+	visibility: var(--debug-dot-visibility);
 }

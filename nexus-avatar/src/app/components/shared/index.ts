@@ -1,1 +1,1 @@
-export { read_json } from "./jsonReader";
+export { read_json } from "./jsonReader.component";
